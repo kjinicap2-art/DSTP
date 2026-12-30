@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="origin-when-cross-origin" />
   <title>2027 정미년 새해 연하장 | 덕산테코피아</title>
 
   <meta property="og:title" content="2027년 정미년 새해 복 많이 받으세요!" />
@@ -335,31 +336,26 @@
       <div id="animStage" class="anim-stage" onclick="playAnimation()" title="클릭하면 애니메이션이 다시 재생됩니다">
         <svg class="stage-svg" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" aria-label="덕산테코피아 복주머니 홈런 애니메이션">
           <defs>
-            <!-- 새해 첫 일출 하늘 -->
             <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#f8b27a" />
               <stop offset="45%" stop-color="#ffe2a8" />
               <stop offset="78%" stop-color="#fff4d2" />
               <stop offset="100%" stop-color="#f5b378" />
             </linearGradient>
-            <!-- 태양 빛 번짐 -->
             <radialGradient id="sunGlow" cx="28%" cy="56%" r="48%">
               <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
               <stop offset="28%" stop-color="#fff0a8" stop-opacity="0.85" />
               <stop offset="65%" stop-color="#ffb260" stop-opacity="0.35" />
               <stop offset="100%" stop-color="#ffb260" stop-opacity="0" />
             </radialGradient>
-            <!-- 복주머니 윗면 비단 그라데이션 -->
             <radialGradient id="pouchRed" cx="40%" cy="35%" r="65%">
               <stop offset="0%" stop-color="#f04a32" />
               <stop offset="65%" stop-color="#d42b23" />
               <stop offset="100%" stop-color="#a81d18" />
             </radialGradient>
-            <!-- 복주머니 오색 줄무늬 클립 -->
             <clipPath id="pouchBottomClip">
               <ellipse cx="215" cy="176" rx="68" ry="60" />
             </clipPath>
-            <!-- 야구 방망이 나무 질감 -->
             <linearGradient id="batWood" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0%" stop-color="#7c471f" />
               <stop offset="28%" stop-color="#d89b5a" />
@@ -383,7 +379,6 @@
             <path d="M0,270 Q75,245 110,218 Q240,242 370,218 Q405,245 480,270 L480,300 L0,300 Z" />
             <path d="M102,217 Q240,238 378,217 L375,225 Q240,245 105,225 Z" fill="#5e4332" />
           </g>
-          <!-- 기와 골 라인 -->
           <g stroke="#2c1d14" stroke-width="2" opacity="0.45">
             <line x1="145" y1="228" x2="120" y2="300" />
             <line x1="185" y1="232" x2="170" y2="300" />
@@ -393,7 +388,7 @@
             <line x1="345" y1="228" x2="370" y2="300" />
           </g>
 
-          <!-- 오색 복주머니 (JS로 직접 제어 -> 모바일/카톡 인앱 호환) -->
+          <!-- 오색 복주머니 -->
           <g id="pouchGroup">
             <g fill="none" stroke="#c0241e" stroke-width="3.2" stroke-linecap="round">
               <path d="M180,126 C135,102 122,135 162,146" />
@@ -429,7 +424,7 @@
             <text x="215" y="177" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="44" font-weight="700" fill="#ffe67a" stroke="#c88d24" stroke-width="0.8">福</text>
           </g>
 
-          <!-- 덕산테코피아 야구 방망이 (JS 회전 제어 -> 모바일/카톡 인앱 호환) -->
+          <!-- 덕산테코피아 야구 방망이 -->
           <g transform="translate(375, 255)">
             <g id="batSwing" transform="rotate(-20)">
               <path d="M -8,0 L 8,0 L 6,-10 L 6,-72 L 15,-145 C 17,-180 15,-215 0,-218 C -15,-215 -17,-180 -15,-145 L -6,-72 L -6,-10 Z"
@@ -517,7 +512,7 @@
     let particles = [];
     let sceneRafId = null;
     let fxRafId = null;
-    let animStart = 0;
+    let animStart = null;
     let impactDone = false;
     let cardDone = false;
     let hasAutoPlayed = false;
@@ -540,16 +535,18 @@
 
     function resizeCanvas() {
       const rect = stage.getBoundingClientRect();
-      if (rect.width === 0 || rect.height === 0) return;
+      if (rect.width === 0 || rect.height === 0) return false;
       const dpr = window.devicePixelRatio || 1;
       canvas.width = rect.width * dpr;
       canvas.height = rect.height * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return true;
     }
 
     window.addEventListener('resize', resizeCanvas);
 
     function spawnBurst() {
+      if (!resizeCanvas()) return;
       const rect = stage.getBoundingClientRect();
       const cx = rect.width * 0.45;
       const cy = rect.height * 0.56;
@@ -616,10 +613,10 @@
     }
 
     function stepScene(now) {
-      const elapsed = now - animStart;
-      const t = Math.min(Math.max(elapsed / DURATION, 0), 1);
+      if (animStart === null) animStart = now;
+      const elapsed = Math.max(0, now - animStart);
+      const t = Math.min(elapsed / DURATION, 1);
 
-      // 방망이 동작: 0~10% 백스윙 -> 10~28% 잠깐 멈춤 -> 28~36% 풀스윙 -> 36~56% 퇴장
       let batDeg = -20;
       let batOp = 1;
       if (t < 0.10) {
@@ -641,7 +638,6 @@
       batSwing.setAttribute('transform', 'rotate(' + batDeg.toFixed(2) + ')');
       batSwing.setAttribute('opacity', batOp.toFixed(2));
 
-      // 복주머니 동작: 들썩 -> 타격 충격 -> 팡 터지며 사라짐
       let ty = 0;
       let sx = 1;
       let sy = 1;
@@ -677,7 +673,6 @@
       );
       pouchGroup.setAttribute('opacity', pOp.toFixed(2));
 
-      // 타격 시점 (약 1.28초)
       if (elapsed >= 1280 && !impactDone) {
         impactDone = true;
         stage.classList.add('shake');
@@ -685,7 +680,6 @@
         spawnBurst();
       }
 
-      // 연하장 팝업 카드 등장 (약 1.62초)
       if (elapsed >= 1620 && !cardDone) {
         cardDone = true;
         revealCard.classList.add('show');
@@ -710,7 +704,6 @@
       flash.classList.remove('active');
       revealCard.classList.remove('show');
 
-      // 초기 상태 복원
       batSwing.setAttribute('transform', 'rotate(-20)');
       batSwing.setAttribute('opacity', '1');
       pouchGroup.setAttribute('transform', '');
@@ -720,7 +713,7 @@
 
       impactDone = false;
       cardDone = false;
-      animStart = performance.now();
+      animStart = null;
       sceneRafId = requestAnimationFrame(stepScene);
     }
 
@@ -730,55 +723,61 @@
       playAnimation();
     }
 
-    // 외부 폰트 로딩을 기다리지 않고 DOM 준비 즉시 자동 재생
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', () => setTimeout(autoPlayOnce, 120));
     } else {
       setTimeout(autoPlayOnce, 120);
     }
 
-    // 모바일 뒤로가기/캐시 복귀 시 다시 재생
     window.addEventListener('pageshow', (e) => {
       if (e.persisted) playAnimation();
     });
   </script>
 
-  <!-- 카카오톡 공유 스크립트 (저장소 주소 /DSTP/ 반영 완료) -->
+  <!-- 카카오톡 공유 스크립트 (실제 JavaScript 키 + /DSTP/ 반영 완료) -->
   <script>
     const KAKAO_JS_KEY = '53471f5b28582babfbc4dac49ec60755';
     const CARD_URL = 'https://kjinicap2-art.github.io/DSTP/';
+
+    function ensureKakao() {
+      if (!window.Kakao) {
+        alert('카카오 공유 도구를 불러오지 못했습니다. 페이지를 새로고침 후 다시 시도해 주세요.');
+        return false;
+      }
+      if (!Kakao.isInitialized()) {
+        Kakao.init(KAKAO_JS_KEY);
+      }
+      return true;
+    }
 
     if (window.Kakao && !Kakao.isInitialized()) {
       Kakao.init(KAKAO_JS_KEY);
     }
 
     function sendNewYearCard() {
-      if (!window.Kakao) {
-        alert('카카오 공유 도구를 불러오지 못했습니다. 페이지를 새로고침 후 다시 시도해 주세요.');
-        return;
-      }
+      if (!ensureKakao()) return;
 
-      if (!Kakao.isInitialized()) {
-        Kakao.init(KAKAO_JS_KEY);
-      }
-
-      Kakao.Share.sendDefault({
-        objectType: 'text',
-        text: '⚾ 2027년 정미년 새해 복 많이 받으세요!\n\n덕산테코피아가 날리는 복주머니 홈런 연하장이 도착했습니다. 아래 버튼을 눌러 열어보세요.',
-        link: {
-          mobileWebUrl: CARD_URL,
-          webUrl: CARD_URL
-        },
-        buttons: [
-          {
-            title: '새해 연하장 열기',
-            link: {
-              mobileWebUrl: CARD_URL,
-              webUrl: CARD_URL
+      try {
+        Kakao.Share.sendDefault({
+          objectType: 'text',
+          text: '⚾ 2027년 정미년 새해 복 많이 받으세요!\n\n덕산테코피아가 날리는 복주머니 홈런 연하장이 도착했습니다. 아래 버튼을 눌러 열어보세요.',
+          link: {
+            mobileWebUrl: CARD_URL,
+            webUrl: CARD_URL
+          },
+          buttons: [
+            {
+              title: '새해 연하장 열기',
+              link: {
+                mobileWebUrl: CARD_URL,
+                webUrl: CARD_URL
+              }
             }
-          }
-        ]
-      });
+          ]
+        });
+      } catch (err) {
+        alert('카카오톡 공유 중 오류가 발생했습니다: ' + (err && err.message ? err.message : err));
+      }
     }
   </script>
 </body>
