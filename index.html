@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 정미년 새해 연하장 | 덕산테코피아</title>
+
+  <!-- 링크 공유 시 미리보기(OG) 태그 -->
+  <meta property="og:title" content="2027년 새해 복 많이 받으세요!" />
+  <meta property="og:description" content="덕산테코피아가 전하는 정미년 새해 연하장이 도착했습니다." />
+  <meta property="og:image" content="https://kjinicap2-art.github.io/DSTP_FC/대표사진.jpg" />
+
+  <!-- 웹폰트 (Noto Sans KR & Noto Serif KR) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px 40px;
+      background: linear-gradient(180deg, #ff9a6c 0%, #ffd099 35%, #fff5e6 75%, #fde8d0 100%);
+      color: #2c221e;
+    }
+
+    .card-container {
+      width: 100%;
+      max-width: 460px;
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(160, 70, 30, 0.18);
+      overflow: hidden;
+      border: 1.5px solid rgba(212, 160, 86, 0.45);
+      animation: fadeUp 0.9s ease-out;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .top-banner {
+      background: linear-gradient(135deg, #b8292f 0%, #e04f3e 100%);
+      color: #fff8e7;
+      text-align: center;
+      padding: 16px 20px;
+    }
+
+    .top-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      background: rgba(255, 232, 173, 0.2);
+      border: 1px solid rgba(255, 232, 173, 0.55);
+      color: #ffe8ad;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .top-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .gif-wrapper {
+      padding: 18px 18px 8px;
+      background: #fffcf7;
+    }
+
+    .gif-frame {
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid #f0d5a8;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      background: #1d1512;
+    }
+
+    .gif-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .gif-caption {
+      text-align: center;
+      font-size: 12.5px;
+      color: #9e6b43;
+      margin-top: 10px;
+      font-weight: 500;
+    }
+
+    .message-box {
+      padding: 20px 26px 28px;
+      text-align: center;
+    }
+
+    .catchphrase {
+      display: inline-block;
+      font-size: 15px;
+      font-weight: 700;
+      color: #c2352c;
+      background: #fff0e6;
+      padding: 6px 14px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+    }
+
+    .greeting-text {
+      font-size: 15px;
+      line-height: 1.85;
+      color: #3d312c;
+      word-break: keep-all;
+      margin-bottom: 24px;
+    }
+
+    .greeting-text strong {
+      color: #b8292f;
+      font-weight: 700;
+    }
+
+    .divider {
+      width: 48px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #d4a056, transparent);
+      margin: 0 auto 20px;
+    }
+
+    .signature {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #2c221e;
+      letter-spacing: 0.5px;
+    }
+
+    .signature span {
+      display: block;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      color: #8c7a6b;
+      margin-bottom: 4px;
+    }
+
+    .replay-btn {
+      margin-top: 16px;
+      background: transparent;
+      border: 1px solid #d4a056;
+      color: #8c5a2b;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .replay-btn:hover {
+      background: #fff4e0;
+    }
+
+    .share-area {
+      width: 100%;
+      max-width: 460px;
+      margin-top: 6px;
+      text-align: center;
+    }
+
+    .footer-note {
+      font-size: 12px;
+      color: #7d5b44;
+      margin-top: 6px;
+    }
+  </style>
+
+  <!-- ① </head> 바로 윗줄 카카오 SDK -->
+  <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js"
+    integrity="sha384-v6JKY3z4FUkWq21oZDHZe74YvuPk/WUrVLrDHTBojHXClOSa3iXy7sCXPY1jkFbj"
+    crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <main class="card-container">
+    <header class="top-banner">
+      <div class="top-badge">2027 JEONGMI-NYEON</div>
+      <h1 class="top-title">정미년 새해 복 많이 받으세요</h1>
+    </header>
+
+    <section class="gif-wrapper">
+      <div class="gif-frame">
+        <img id="newYearGif" src="./newyear.gif" alt="덕산테코피아 2027 정미년 복주머니 연하장 애니메이션" />
+      </div>
+      <p class="gif-caption">⚾ 덕산테코피아가 날리는 2027 새해 복 홈런!</p>
+    </section>
+
+    <section class="message-box">
+      <div class="catchphrase">“올해도 만루 홈런처럼 복이 팡팡 터지시길!”</div>
+
+      <p class="greeting-text">
+        지난 한 해 보내주신 따뜻한 성원과 믿음에<br />
+        깊이 감사드립니다.<br /><br />
+        희망찬 <strong>2027년 정미년(丁未年)</strong> 새해,<br />
+        붉은 일출의 힘찬 기운을 담아<br />
+        시원한 홈런 한 방처럼 막힘없이 뻗어 나가는<br />
+        한 해가 되시기를 기원합니다.<br /><br />
+        가정과 일터에 늘 건강과 웃음이 가득하시길 바라며,<br />
+        새해에도 변함없는 신뢰로 보답하겠습니다.
+      </p>
+
+      <div class="divider"></div>
+
+      <div class="signature">
+        <span>2027년 새해 아침</span>
+        덕산테코피아 드림
+      </div>
+
+      <button type="button" class="replay-btn" onclick="replayGif()">
+        🔄 복주머니 애니메이션 다시 보기
+      </button>
+    </section>
+  </main>
+
+  <div class="share-area">
+    <!-- ② </body> 바로 윗줄 카카오톡 보내기 버튼 -->
+    <button onclick="sendNewYearCard()" style="display:block; margin:20px auto; padding:12px 24px; background:#FEE500; border:none; border-radius:8px; font-weight:bold; font-size:16px; cursor:pointer;">
+      카카오톡으로 연하장 보내기
+    </button>
+    <p class="footer-note">버튼을 눌러 소중한 분들께 새해 인사를 전해 보세요.</p>
+  </div>
+
+  <script>
+    function replayGif() {
+      const gif = document.getElementById('newYearGif');
+      const baseSrc = gif.src.split('?')[0];
+      gif.src = baseSrc + '?t=' + new Date().getTime();
+    }
+  </script>
+
+  <script>
+    // ★ 1. JavaScript 키 반영 완료
+    Kakao.init('9457a7e0973c3f7e9dae5dcf5db918e3');
+
+    function sendNewYearCard() {
+      Kakao.Share.sendDefault({
+        objectType: 'feed',
+        content: {
+          // ★ 2. 카톡 카드 큰 제목
+          title: '2027년 새해 복 많이 받으세요!',
+          // ★ 3. 카톡 카드 짧은 인사말
+          description: '마음을 담은 새해 연하장이 도착했습니다. 눌러서 열어보세요.',
+          // ★ 4. 카톡 카드 대표 이미지 주소
+          imageUrl: 'https://kjinicap2-art.github.io/DSTP_FC/대표사진.jpg',
+          link: {
+            // ★ 5. 실제 연하장이 열리는 전체 주소
+            mobileWebUrl: 'https://kjinicap2-art.github.io/DSTP_FC/',
+            webUrl: 'https://kjinicap2-art.github.io/DSTP_FC/'
+          }
+        },
+        buttons: [
+          {
+            title: '새해 연하장 열기',
+            link: {
+              mobileWebUrl: 'https://kjinicap2-art.github.io/DSTP_FC/',
+              webUrl: 'https://kjinicap2-art.github.io/DSTP_FC/'
+            }
+          }
+        ]
+      });
+    }
+  </script>
+</body>
+</html>
