@@ -69,7 +69,7 @@
       letter-spacing: -0.3px;
     }
 
-    /* 자체 애니메이션 무대 (GIF 대체) */
+    /* 자체 애니메이션 무대 (외부 GIF 불필요) */
     .stage-wrapper {
       padding: 16px 16px 8px;
       background: #fffcf7;
@@ -139,8 +139,9 @@
       100% { opacity: 0; transform: scale(1.4); }
     }
 
-    /* 복주머니 & 야구 방망이 애니메이션 */
+    /* 복주머니 & 야구 방망이 애니메이션 (Safari/카톡 인앱 브라우저 호환) */
     #pouchGroup {
+      transform-box: view-box;
       transform-origin: 215px 168px;
     }
 
@@ -158,6 +159,7 @@
     }
 
     #batGroup {
+      transform-box: view-box;
       transform-origin: 375px 255px;
     }
 
@@ -456,26 +458,28 @@
             <text x="215" y="177" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="44" font-weight="700" fill="#ffe67a" stroke="#c88d24" stroke-width="0.8">福</text>
           </g>
 
-          <!-- 덕산테코피아 야구 방망이 (문양 없이 깔끔하게) -->
-          <g id="batGroup" transform="translate(375, 255)">
-            <!-- 방망이 본체 (손잡이 0,0 -> 배럴 끝 0,-220) -->
-            <path d="M -8,0 L 8,0 L 6,-10 L 6,-72 L 15,-145 C 17,-180 15,-215 0,-218 C -15,-215 -17,-180 -15,-145 L -6,-72 L -6,-10 Z"
-                  fill="url(#batWood)" stroke="#5c3214" stroke-width="1.5" />
-            <!-- 손잡이 노브 & 그립 -->
-            <ellipse cx="0" cy="0" rx="10" ry="4.5" fill="#5c3214" />
-            <rect x="-6.5" y="-58" width="13" height="48" rx="2" fill="#2c2420" opacity="0.85" />
-            <line x1="-6.5" y1="-48" x2="6.5" y2="-44" stroke="#4f433d" stroke-width="1.5" />
-            <line x1="-6.5" y1="-36" x2="6.5" y2="-32" stroke="#4f433d" stroke-width="1.5" />
-            <line x1="-6.5" y1="-24" x2="6.5" y2="-20" stroke="#4f433d" stroke-width="1.5" />
-            <!-- 나무 하이라이트 -->
-            <path d="M -2,-80 L -6,-195" stroke="#fff2d6" stroke-width="2.5" stroke-linecap="round" opacity="0.45" />
-            <!-- 덕산테코피아 각인 텍스트 -->
-            <text x="0" y="-154" text-anchor="middle" dominant-baseline="middle"
-                  transform="rotate(90, 0, -154)"
-                  font-family="'Noto Sans KR', sans-serif" font-size="13.5" font-weight="900"
-                  letter-spacing="1.2" fill="#3a1c0a" stroke="#f7d59c" stroke-width="0.4">
-              덕산테코피아
-            </text>
+          <!-- 덕산테코피아 야구 방망이 (회전 충돌 방지용 이중 그룹) -->
+          <g id="batGroup">
+            <g transform="translate(375, 255)">
+              <!-- 방망이 본체 (손잡이 0,0 -> 배럴 끝 0,-218) -->
+              <path d="M -8,0 L 8,0 L 6,-10 L 6,-72 L 15,-145 C 17,-180 15,-215 0,-218 C -15,-215 -17,-180 -15,-145 L -6,-72 L -6,-10 Z"
+                    fill="url(#batWood)" stroke="#5c3214" stroke-width="1.5" />
+              <!-- 손잡이 노브 & 그립 -->
+              <ellipse cx="0" cy="0" rx="10" ry="4.5" fill="#5c3214" />
+              <rect x="-6.5" y="-58" width="13" height="48" rx="2" fill="#2c2420" opacity="0.85" />
+              <line x1="-6.5" y1="-48" x2="6.5" y2="-44" stroke="#4f433d" stroke-width="1.5" />
+              <line x1="-6.5" y1="-36" x2="6.5" y2="-32" stroke="#4f433d" stroke-width="1.5" />
+              <line x1="-6.5" y1="-24" x2="6.5" y2="-20" stroke="#4f433d" stroke-width="1.5" />
+              <!-- 나무 하이라이트 -->
+              <path d="M -2,-80 L -6,-195" stroke="#fff2d6" stroke-width="2.5" stroke-linecap="round" opacity="0.45" />
+              <!-- 덕산테코피아 각인 텍스트 -->
+              <text x="0" y="-154" text-anchor="middle" dominant-baseline="middle"
+                    transform="rotate(90, 0, -154)"
+                    font-family="'Noto Sans KR', sans-serif" font-size="13.5" font-weight="900"
+                    letter-spacing="1.2" fill="#3a1c0a" stroke="#f7d59c" stroke-width="0.4">
+                덕산테코피아
+              </text>
+            </g>
           </g>
         </svg>
 
@@ -652,16 +656,22 @@
     window.addEventListener('load', playAnimation);
   </script>
 
-  <!-- 카카오톡 공유 스크립트 (별도 이미지 업로드 불필요한 text 템플릿 적용) -->
+  <!-- 카카오톡 공유 스크립트 (실제 JavaScript 키 반영 완료) -->
   <script>
+    const KAKAO_JS_KEY = '53471f5b28582babfbc4dac49ec60755';
+
     if (window.Kakao && !Kakao.isInitialized()) {
-      Kakao.init('9457a7e0973c3f7e9dae5dcf5db918e3');
+      Kakao.init(KAKAO_JS_KEY);
     }
 
     function sendNewYearCard() {
-      if (!window.Kakao || !Kakao.isInitialized()) {
+      if (!window.Kakao) {
         alert('카카오 공유 도구를 불러오지 못했습니다. 페이지를 새로고침 후 다시 시도해 주세요.');
         return;
+      }
+
+      if (!Kakao.isInitialized()) {
+        Kakao.init(KAKAO_JS_KEY);
       }
 
       Kakao.Share.sendDefault({
