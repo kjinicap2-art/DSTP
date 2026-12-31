@@ -75,12 +75,25 @@
       border-radius: 14px;
       overflow: hidden;
       border: 2px solid #dfbe87;
-      box-shadow: 0 10px 26px rgba(98, 56, 22, 0.2);
+      box-shadow: 0 10px 26px rgba(98, 56, 22, 0.22);
       background: #e6d1b6;
       cursor: pointer;
       user-select: none;
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
+    }
+
+    .anim-stage.shake {
+      animation: stageShake 0.34s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    @keyframes stageShake {
+      0%   { transform: translate(0, 0); }
+      18%  { transform: translate(-5px, 3px); }
+      38%  { transform: translate(5px, -3px); }
+      58%  { transform: translate(-3px, -2px); }
+      78%  { transform: translate(3px, 1px); }
+      100% { transform: translate(0, 0); }
     }
 
     .stage-svg {
@@ -100,16 +113,16 @@
       z-index: 4;
     }
 
-    /* 팝 순간 따뜻한 황금 섬광 */
+    /* 폭발 순간 눈부신 백금 섬광 */
     .impact-flash {
       position: absolute;
       inset: 0;
       background: radial-gradient(
-        circle at 48% 58%,
-        rgba(255, 255, 245, 0.92) 0%,
-        rgba(255, 232, 148, 0.68) 30%,
-        rgba(255, 195, 92, 0.25) 56%,
-        rgba(255, 175, 70, 0) 78%
+        circle at 48% 52%,
+        rgba(255, 255, 248, 0.98) 0%,
+        rgba(255, 240, 175, 0.88) 28%,
+        rgba(255, 200, 100, 0.42) 56%,
+        rgba(255, 170, 60, 0) 80%
       );
       opacity: 0;
       pointer-events: none;
@@ -117,13 +130,13 @@
     }
 
     .impact-flash.active {
-      animation: flashPop 0.52s ease-out forwards;
+      animation: flashPop 0.62s ease-out forwards;
     }
 
     @keyframes flashPop {
-      0%   { opacity: 0; transform: scale(0.5); }
-      22%  { opacity: 0.95; transform: scale(1.12); }
-      100% { opacity: 0; transform: scale(1.45); }
+      0%   { opacity: 0; transform: scale(0.42); }
+      20%  { opacity: 1; transform: scale(1.16); }
+      100% { opacity: 0; transform: scale(1.52); }
     }
 
     .stage-footer {
@@ -235,9 +248,9 @@
       <h1 class="top-title">정미년 새해 복 많이 받으세요</h1>
     </header>
 
-    <!-- 16:9 고해상도 애니메이션 무대 (동영상 연출 재현) -->
+    <!-- 16:9 고해상도 애니메이션 무대 (황금 깃털 터치 -> 폭발 & 리본 -> 세로형 붉은 연하장 & 한복 빨간 양) -->
     <section class="stage-wrapper">
-      <div id="animStage" class="anim-stage" onclick="playAnimation()" role="button" tabindex="0" aria-label="화면을 누르면 황금 깃털과 복주머니, 빨간 양 애니메이션이 다시 재생됩니다">
+      <div id="animStage" class="anim-stage" onclick="playAnimation()" role="button" tabindex="0" aria-label="화면을 누르면 황금 깃털과 새해 연하장 애니메이션이 다시 재생됩니다">
         <svg class="stage-svg" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice" shape-rendering="geometricPrecision" aria-hidden="true">
           <defs>
             <!-- 새해 아침 하늘 -->
@@ -305,15 +318,7 @@
               <stop offset="100%" stop-color="#6b4a32" stop-opacity="0.5" />
             </linearGradient>
 
-            <!-- 팝 순간 방사형 황금 광선 -->
-            <radialGradient id="burstCenterGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#fffde8" stop-opacity="0.96" />
-              <stop offset="36%" stop-color="#ffe28c" stop-opacity="0.65" />
-              <stop offset="72%" stop-color="#ffc154" stop-opacity="0.22" />
-              <stop offset="100%" stop-color="#ffc154" stop-opacity="0" />
-            </radialGradient>
-
-            <!-- 복주머니 그라데이션 (로컬 중심 0,0) -->
+            <!-- 복주머니 그라데이션 -->
             <radialGradient id="silkRed" cx="35%" cy="28%" r="74%">
               <stop offset="0%" stop-color="#f24d36" />
               <stop offset="46%" stop-color="#dc2e24" />
@@ -321,25 +326,12 @@
               <stop offset="100%" stop-color="#911713" />
             </radialGradient>
 
-            <linearGradient id="silkRuffleBack" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#b81e19" />
-              <stop offset="100%" stop-color="#6e0e0b" />
-            </linearGradient>
-
-            <linearGradient id="silkRuffleFront" x1="0" y1="0" x2="0" y2="1">
+            <linearGradient id="silkRuffle" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#eb3a2d" />
               <stop offset="58%" stop-color="#cf251e" />
               <stop offset="100%" stop-color="#961611" />
             </linearGradient>
 
-            <radialGradient id="pouchInnerGlow" cx="50%" cy="58%" r="60%">
-              <stop offset="0%" stop-color="#fffce0" />
-              <stop offset="48%" stop-color="#ffd26e" />
-              <stop offset="84%" stop-color="#bd2d1d" />
-              <stop offset="100%" stop-color="#5c0d09" />
-            </radialGradient>
-
-            <!-- 복주머니 몸통 클립 -->
             <clipPath id="pouchBodyClip">
               <path d="M-66,-92 C-99,-61 -129,-17 -128,25 C-127,87 -78,135 0,135 C78,135 127,87 128,25 C129,-17 99,-61 66,-92 Z" />
             </clipPath>
@@ -384,57 +376,92 @@
               <stop offset="100%" stop-color="#d69a2c" stop-opacity="0.42" />
             </linearGradient>
 
-            <!-- 동영상 속 귀여운 만세 빨간 양 3D 플러시 그라데이션 -->
-            <radialGradient id="woolBright" cx="34%" cy="26%" r="72%">
-              <stop offset="0%" stop-color="#ff8a7c" />
-              <stop offset="42%" stop-color="#ef393f" />
-              <stop offset="82%" stop-color="#c41923" />
-              <stop offset="100%" stop-color="#960f19" />
-            </radialGradient>
-
-            <radialGradient id="woolMain" cx="36%" cy="28%" r="74%">
-              <stop offset="0%" stop-color="#ff7469" />
-              <stop offset="38%" stop-color="#e32930" />
-              <stop offset="78%" stop-color="#b8141e" />
-              <stop offset="100%" stop-color="#870b14" />
-            </radialGradient>
-
-            <radialGradient id="woolDeep" cx="40%" cy="35%" r="72%">
-              <stop offset="0%" stop-color="#d92229" />
-              <stop offset="65%" stop-color="#a8111b" />
-              <stop offset="100%" stop-color="#750911" />
-            </radialGradient>
-
-            <radialGradient id="faceGrad" cx="40%" cy="30%" r="70%">
-              <stop offset="0%" stop-color="#fff8f2" />
-              <stop offset="56%" stop-color="#ffe6d7" />
-              <stop offset="88%" stop-color="#f1c6af" />
-              <stop offset="100%" stop-color="#dfac92" />
-            </radialGradient>
-
-            <linearGradient id="earGrad" x1="0" y1="0" x2="1" y2="0.4">
-              <stop offset="0%" stop-color="#ffe5d5" />
-              <stop offset="65%" stop-color="#e8bea8" />
-              <stop offset="100%" stop-color="#6b4130" />
+            <!-- 세로형 붉은 연하장 카드 그라데이션 & 클립 -->
+            <linearGradient id="cardRedBg" x1="0" y1="0" x2="0.9" y2="1">
+              <stop offset="0%" stop-color="#cc272c" />
+              <stop offset="38%" stop-color="#b41c22" />
+              <stop offset="78%" stop-color="#98131a" />
+              <stop offset="100%" stop-color="#7c0d14" />
             </linearGradient>
 
-            <linearGradient id="earGradR" x1="1" y1="0" x2="0" y2="0.4">
-              <stop offset="0%" stop-color="#ffe5d5" />
-              <stop offset="65%" stop-color="#e8bea8" />
-              <stop offset="100%" stop-color="#6b4130" />
+            <radialGradient id="cardGlowCenter" cx="50%" cy="56%" r="52%">
+              <stop offset="0%" stop-color="#ff6b52" stop-opacity="0.32" />
+              <stop offset="65%" stop-color="#d42b2b" stop-opacity="0.1" />
+              <stop offset="100%" stop-color="#7c0d14" stop-opacity="0" />
+            </radialGradient>
+
+            <linearGradient id="cardGoldGrad" x1="0" y1="0" x2="0.4" y2="1">
+              <stop offset="0%" stop-color="#fff7c4" />
+              <stop offset="45%" stop-color="#f4ca5c" />
+              <stop offset="85%" stop-color="#d49628" />
+              <stop offset="100%" stop-color="#b57614" />
             </linearGradient>
+
+            <linearGradient id="cardSheenGrad" x1="0" y1="0" x2="1" y2="0.35">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+              <stop offset="48%" stop-color="#fff9db" stop-opacity="0.32" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+            </linearGradient>
+
+            <clipPath id="cardClip">
+              <rect x="-132" y="-194" width="264" height="388" rx="12" />
+            </clipPath>
+
+            <!-- 카드 속 한복 입은 귀여운 빨간 양 그라데이션 -->
+            <radialGradient id="sheepWoolBright" cx="35%" cy="28%" r="72%">
+              <stop offset="0%" stop-color="#ff8678" />
+              <stop offset="45%" stop-color="#ea363c" />
+              <stop offset="85%" stop-color="#bd1722" />
+              <stop offset="100%" stop-color="#8d0d17" />
+            </radialGradient>
+
+            <radialGradient id="sheepWoolMain" cx="38%" cy="30%" r="74%">
+              <stop offset="0%" stop-color="#f4544c" />
+              <stop offset="52%" stop-color="#d22229" />
+              <stop offset="100%" stop-color="#8f0f18" />
+            </radialGradient>
+
+            <radialGradient id="sheepFaceGrad" cx="42%" cy="32%" r="68%">
+              <stop offset="0%" stop-color="#fff9f2" />
+              <stop offset="58%" stop-color="#ffe7d6" />
+              <stop offset="92%" stop-color="#f0c4ac" />
+              <stop offset="100%" stop-color="#ddab90" />
+            </radialGradient>
 
             <radialGradient id="cheekBlush" cx="50%" cy="50%" r="50%">
               <stop offset="0%" stop-color="#ff7a8a" stop-opacity="0.72" />
-              <stop offset="60%" stop-color="#ff99a4" stop-opacity="0.32" />
+              <stop offset="60%" stop-color="#ff99a4" stop-opacity="0.3" />
               <stop offset="100%" stop-color="#ff99a4" stop-opacity="0" />
             </radialGradient>
 
-            <linearGradient id="limbGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#ffe4d4" />
-              <stop offset="62%" stop-color="#ecc0a7" />
-              <stop offset="66%" stop-color="#4e2c20" />
-              <stop offset="100%" stop-color="#2c1610" />
+            <linearGradient id="haloGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fffce0" />
+              <stop offset="45%" stop-color="#ffe072" />
+              <stop offset="100%" stop-color="#e39d20" />
+            </linearGradient>
+
+            <linearGradient id="hanbokTop" x1="0" y1="0" x2="0.2" y2="1">
+              <stop offset="0%" stop-color="#ffe57f" />
+              <stop offset="58%" stop-color="#f6c445" />
+              <stop offset="100%" stop-color="#d99a1e" />
+            </linearGradient>
+
+            <linearGradient id="hanbokSkirt" x1="0" y1="0" x2="0.3" y2="1">
+              <stop offset="0%" stop-color="#ef475d" />
+              <stop offset="52%" stop-color="#d82542" />
+              <stop offset="100%" stop-color="#9e122b" />
+            </linearGradient>
+
+            <linearGradient id="blossomGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffdce6" />
+              <stop offset="55%" stop-color="#f79bb4" />
+              <stop offset="100%" stop-color="#db5c7d" />
+            </linearGradient>
+
+            <linearGradient id="birdBodyGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#5cc6f5" />
+              <stop offset="55%" stop-color="#2e8bc0" />
+              <stop offset="100%" stop-color="#1b4d7a" />
             </linearGradient>
           </defs>
 
@@ -474,14 +501,9 @@
             <path d="M786,387 Q846,468 960,518" fill="none" stroke="#6f4f36" stroke-width="3.5" opacity="0.5" />
           </g>
 
-          <!-- 4) 복주머니 뒤에서 사방으로 뻗어 나오는 황금빛 광선 (동영상 0:00.25~0:00.75 재현) -->
-          <g id="burstBeams" opacity="0" transform="translate(460, 360)">
-            <circle cx="0" cy="0" r="240" fill="url(#burstCenterGlow)" />
-            <g id="burstRayPolys"></g>
-          </g>
-
-          <!-- 5) [복주머니 뒷면 레이어] 끈·술·뒷 주름 입구·금빛 속공간 -->
-          <g id="pouchBackTransform" transform="translate(456, 294)">
+          <!-- 4) 중앙 오색 복주머니 (도입부: 깃털이 터치하면 폭발하며 사라짐) -->
+          <g id="pouchGroup" transform="translate(460, 294)">
+            <!-- 왼쪽 매듭 끈 & 사각 술 -->
             <g id="tasselLeft">
               <path d="M-64,-92 C-128,-135 -160,-89 -112,-57 C-92,-43 -78,-59 -68,-85" fill="none" stroke="#7c120d" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round" />
               <path d="M-64,-92 C-128,-135 -160,-89 -112,-57 C-92,-43 -78,-59 -68,-85" fill="none" stroke="url(#cordGrad)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
@@ -504,6 +526,7 @@
               </g>
             </g>
 
+            <!-- 오른쪽 매듭 끈 & 사각 술 -->
             <g id="tasselRight">
               <path d="M64,-92 C128,-135 160,-89 112,-57 C92,-43 78,-59 68,-85" fill="none" stroke="#7c120d" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round" />
               <path d="M64,-92 C128,-135 160,-89 112,-57 C92,-43 78,-59 68,-85" fill="none" stroke="url(#cordGrad)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
@@ -526,141 +549,17 @@
               </g>
             </g>
 
-            <g id="pouchBackRuffle">
-              <path d="M-70,-88 L-80,-112 Q-68,-131 -46,-122 Q-24,-135 -4,-122 Q14,-135 34,-122 Q56,-132 74,-118 Q86,-112 72,-88 Z"
-                    fill="url(#silkRuffleBack)" stroke="#6e0f0b" stroke-width="1.5" />
+            <!-- 상단 주름 입구 -->
+            <path d="M-68,-88 L-78,-110 Q-66,-128 -46,-120 Q-26,-132 -8,-120 Q8,-132 26,-120 Q46,-129 64,-118 Q78,-113 68,-88 Z"
+                  fill="url(#silkRuffle)" stroke="#881410" stroke-width="1.5" />
+            <g fill="none" stroke="#8f1611" stroke-width="2" opacity="0.45" stroke-linecap="round">
+              <path d="M-46,-118 Q-44,-102 -40,-90" />
+              <path d="M-8,-118 Q-6,-103 -6,-90" />
+              <path d="M26,-118 Q24,-103 22,-90" />
+              <path d="M56,-116 Q52,-102 46,-90" />
             </g>
 
-            <ellipse id="pouchInnerGlowHole" cx="0" cy="-90" rx="60" ry="2" fill="url(#pouchInnerGlow)" opacity="0" />
-          </g>
-
-          <!-- 6) [복주머니 속에서 펄쩍 뛰어오르는 동영상 속 귀여운 빨간 양] (pouchFront 뒤에 배치 -> 입구에서 자연스럽게 상승!) -->
-          <g id="sheepGroup" opacity="0" transform="translate(460, 385) scale(0.35)">
-            <!-- 뒤쪽 쫑긋 다리 2개 (공중에서 까딱까딱) -->
-            <g id="sheepLegL" transform="translate(-20, 74)">
-              <rect x="-9.5" y="-6" width="19" height="36" rx="9" fill="url(#limbGrad)" stroke="#693c2b" stroke-width="1.4" />
-              <line x1="0" y1="22" x2="0" y2="29" stroke="#1c0d08" stroke-width="1.4" />
-            </g>
-            <g id="sheepLegR" transform="translate(20, 74)">
-              <rect x="-9.5" y="-6" width="19" height="36" rx="9" fill="url(#limbGrad)" stroke="#693c2b" stroke-width="1.4" />
-              <line x1="0" y1="22" x2="0" y2="29" stroke="#1c0d08" stroke-width="1.4" />
-            </g>
-
-            <!-- 두 앞발 (만세! 포즈로 번쩍 들어 흔듦) -->
-            <g id="sheepArmL" transform="translate(-44, 14) rotate(126)">
-              <rect x="-9.5" y="-4" width="19" height="38" rx="9" fill="url(#limbGrad)" stroke="#693c2b" stroke-width="1.4" />
-            </g>
-            <g id="sheepArmR" transform="translate(44, 14) rotate(-126)">
-              <rect x="-9.5" y="-4" width="19" height="38" rx="9" fill="url(#limbGrad)" stroke="#693c2b" stroke-width="1.4" />
-            </g>
-
-            <!-- 포동포동 붉은 솜털 몸통 (다층 3D 플러시 구름 실루엣) -->
-            <g id="sheepBodyWool">
-              <circle cx="-40" cy="24" r="26" fill="url(#woolDeep)" />
-              <circle cx="40" cy="24" r="26" fill="url(#woolDeep)" />
-              <circle cx="-34" cy="54" r="25" fill="url(#woolDeep)" />
-              <circle cx="34" cy="54" r="25" fill="url(#woolDeep)" />
-              <circle cx="0" cy="64" r="28" fill="url(#woolDeep)" />
-              <circle cx="-42" cy="40" r="24" fill="url(#woolMain)" />
-              <circle cx="42" cy="40" r="24" fill="url(#woolMain)" />
-              <circle cx="-22" cy="48" r="27" fill="url(#woolMain)" />
-              <circle cx="22" cy="48" r="27" fill="url(#woolMain)" />
-              <circle cx="-24" cy="18" r="26" fill="url(#woolBright)" />
-              <circle cx="24" cy="18" r="26" fill="url(#woolBright)" />
-              <circle cx="0" cy="26" r="32" fill="url(#woolBright)" />
-              <circle cx="0" cy="46" r="28" fill="url(#woolMain)" />
-
-              <!-- 포슬포슬 곱슬 솜털 하이라이트 -->
-              <g fill="none" stroke="#ffada0" stroke-width="2.6" stroke-linecap="round" opacity="0.68">
-                <path d="M-28,22 C-22,13 -11,16 -14,26" />
-                <path d="M12,18 C19,11 29,15 25,25" />
-                <path d="M-8,38 C-1,30 10,33 6,43" />
-                <path d="M-30,46 C-24,39 -15,43 -18,51" />
-                <path d="M18,44 C25,38 33,42 29,50" />
-              </g>
-              <g fill="none" stroke="#850a13" stroke-width="2" stroke-linecap="round" opacity="0.28">
-                <path d="M-18,60 C-6,68 10,68 20,58" />
-                <path d="M-38,48 C-32,58 -20,62 -12,56" />
-              </g>
-            </g>
-
-            <!-- 귀여운 머리 (뿔 없는 몽글몽글 붉은 구름 머리 + 크림 귀 + 눈웃음 + 활짝 미소) -->
-            <g id="sheepHead" transform="translate(0, -34)">
-              <!-- 왼쪽 크림색 귀 -->
-              <g id="sheepEarL" transform="translate(-46, -12)">
-                <ellipse cx="-14" cy="2" rx="20" ry="11.5" transform="rotate(-14 -14 2)" fill="url(#earGrad)" stroke="#7c4c39" stroke-width="1.3" />
-                <ellipse cx="-11" cy="3" rx="10" ry="5" transform="rotate(-14 -11 3)" fill="#f5a3a8" opacity="0.65" />
-              </g>
-
-              <!-- 오른쪽 크림색 귀 -->
-              <g id="sheepEarR" transform="translate(46, -12)">
-                <ellipse cx="14" cy="2" rx="20" ry="11.5" transform="rotate(14 14 2)" fill="url(#earGradR)" stroke="#7c4c39" stroke-width="1.3" />
-                <ellipse cx="11" cy="3" rx="10" ry="5" transform="rotate(14 11 3)" fill="#f5a3a8" opacity="0.65" />
-              </g>
-
-              <!-- 머리 뒤쪽을 포근히 감싸는 붉은 털 후드 -->
-              <circle cx="-40" cy="-16" r="22" fill="url(#woolMain)" />
-              <circle cx="40" cy="-16" r="22" fill="url(#woolMain)" />
-              <circle cx="-42" cy="8" r="20" fill="url(#woolMain)" />
-              <circle cx="42" cy="8" r="20" fill="url(#woolMain)" />
-              <circle cx="-30" cy="24" r="19" fill="url(#woolDeep)" />
-              <circle cx="30" cy="24" r="19" fill="url(#woolDeep)" />
-
-              <!-- 둥글고 따뜻한 살구빛 치비 얼굴 -->
-              <ellipse cx="0" cy="4" rx="41" ry="34" fill="url(#faceGrad)" stroke="#dfab92" stroke-width="1.5" />
-
-              <!-- 몽글몽글 높게 쌓인 붉은 구름 앞머리 (동영상 실루엣 핵심!) -->
-              <g>
-                <circle cx="-32" cy="-34" r="19" fill="url(#woolMain)" />
-                <circle cx="32" cy="-34" r="19" fill="url(#woolMain)" />
-                <circle cx="-20" cy="-54" r="21" fill="url(#woolBright)" />
-                <circle cx="20" cy="-54" r="21" fill="url(#woolBright)" />
-                <circle cx="0" cy="-64" r="23" fill="url(#woolBright)" />
-                <circle cx="-24" cy="-36" r="18" fill="url(#woolBright)" />
-                <circle cx="24" cy="-36" r="18" fill="url(#woolBright)" />
-                <circle cx="-8" cy="-42" r="20" fill="url(#woolBright)" />
-                <circle cx="10" cy="-42" r="19" fill="url(#woolBright)" />
-                <circle cx="0" cy="-32" r="16" fill="url(#woolBright)" />
-
-                <!-- 앞머리 곱슬 광택 하이라이트 -->
-                <g fill="none" stroke="#ffb8ad" stroke-width="2.4" stroke-linecap="round" opacity="0.82">
-                  <path d="M-12,-66 C-5,-75 8,-73 4,-63" />
-                  <path d="M-28,-54 C-22,-62 -12,-58 -15,-50" />
-                  <path d="M14,-54 C21,-60 30,-55 26,-47" />
-                  <path d="M-10,-42 C-4,-48 6,-46 3,-38" />
-                </g>
-              </g>
-
-              <!-- 뽀얀 분홍 양 볼 홍조 -->
-              <ellipse cx="-25" cy="11" rx="11" ry="7" fill="url(#cheekBlush)" />
-              <ellipse cx="25" cy="11" rx="11" ry="7" fill="url(#cheekBlush)" />
-
-              <!-- 동영상 속 방긋 초승달 눈웃음 (^ ^) -->
-              <g fill="none" stroke="#2d1712" stroke-width="4.2" stroke-linecap="round">
-                <path d="M-25,1 Q-16,-11 -7,1" />
-                <path d="M7,1 Q16,-11 25,1" />
-              </g>
-
-              <!-- 귀여운 작은 코 & 활짝 웃는 입 + 분홍 혀 -->
-              <ellipse cx="0" cy="7.5" rx="3.8" ry="2.6" fill="#d9757c" />
-              <path d="M-11,12.5 Q0,14.5 11,12.5 C11,25 5,28 0,28 C-5,28 -11,25 -11,12.5 Z"
-                    fill="#6e191d" stroke="#471012" stroke-width="1.2" stroke-linejoin="round" />
-              <ellipse cx="0" cy="23.5" rx="6.2" ry="4.2" fill="#ff7f90" />
-            </g>
-          </g>
-
-          <!-- 7) [복주머니 앞면 레이어] 앞 주름 입구 + 붉은 비단 & 5색 색동 + 금색 福 -->
-          <g id="pouchFrontTransform" transform="translate(456, 294)">
-            <g id="pouchFrontRuffle">
-              <path d="M-68,-88 L-76,-106 Q-62,-120 -42,-112 Q-22,-123 -2,-112 Q18,-123 38,-112 Q58,-120 76,-106 L68,-88 Q0,-76 -68,-88 Z"
-                    fill="url(#silkRuffleFront)" stroke="#85130f" stroke-width="1.4" />
-              <g fill="none" stroke="#8f1611" stroke-width="1.8" opacity="0.45" stroke-linecap="round">
-                <path d="M-42,-110 Q-40,-98 -36,-86" />
-                <path d="M-2,-110 Q0,-98 0,-84" />
-                <path d="M38,-110 Q36,-98 34,-86" />
-              </g>
-            </g>
-
+            <!-- 몸통 (5색 색동 + 붉은 비단 소용돌이) -->
             <g clip-path="url(#pouchBodyClip)">
               <path d="M-148,1 L-75,1 Q-90,73 -60,145 L-148,145 Z" fill="#df5e94" />
               <path d="M-77,1 L-24,1 Q-30,73 -16,145 L-62,145 Q-92,73 -77,1 Z" fill="#69aae0" />
@@ -704,8 +603,8 @@
             </text>
           </g>
 
-          <!-- 8) 오른쪽에서 곡선을 그리며 들어오는 황금 깃털 -->
-          <g id="featherGroup" transform="translate(880, 238) rotate(-45)">
+          <!-- 5) 오른쪽에서 곡선을 그리며 복주머니를 터치하는 황금 깃털 -->
+          <g id="featherGroup" transform="translate(880, 238) rotate(-46)">
             <ellipse cx="96" cy="-8" rx="94" ry="46" fill="url(#featherGlow)" />
             <path d="M26,-1 C48,-24 96,-42 154,-34 C172,-30 184,-20 186,-13 C178,-1 154,14 114,17 C76,20 44,12 26,-1 Z"
                   fill="url(#featherBodyFill)" opacity="0.62" />
@@ -714,12 +613,240 @@
             <path d="M0,0 Q82,-6 178,-14" fill="none" stroke="url(#featherQuill)" stroke-width="3.6" stroke-linecap="round" />
             <path d="M2,-0.8 Q78,-6.5 162,-13.5" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" opacity="0.88" />
           </g>
+
+          <!-- 6) 카드 주변 왼쪽 상단 분홍 매화 & 왼쪽 하단 파랑새 (동영상 0:02.500 장식 재현) -->
+          <g id="cardDecoGroup" opacity="0">
+            <!-- 왼쪽 상단 5잎 분홍 매화꽃 -->
+            <g id="cardBlossomL" transform="translate(310, 124)">
+              <g fill="url(#blossomGrad)" stroke="#c75274" stroke-width="1">
+                <ellipse cx="0" cy="-16" rx="11" ry="15" />
+                <ellipse cx="0" cy="-16" rx="11" ry="15" transform="rotate(72)" />
+                <ellipse cx="0" cy="-16" rx="11" ry="15" transform="rotate(144)" />
+                <ellipse cx="0" cy="-16" rx="11" ry="15" transform="rotate(216)" />
+                <ellipse cx="0" cy="-16" rx="11" ry="15" transform="rotate(288)" />
+              </g>
+              <circle cx="0" cy="0" r="6" fill="#ffe175" />
+              <g fill="#d67f12">
+                <circle cx="-4" cy="-3" r="1.4" />
+                <circle cx="4" cy="-3" r="1.4" />
+                <circle cx="0" cy="4" r="1.4" />
+                <circle cx="3" cy="2" r="1.2" />
+              </g>
+            </g>
+
+            <!-- 왼쪽 하단에서 날갯짓하는 귀여운 파랑새 -->
+            <g id="cardBird" transform="translate(178, 408)">
+              <!-- 꼬리 -->
+              <path d="M-26,6 L-44,-2 L-38,14 Z" fill="#e65c78" />
+              <!-- 몸통 -->
+              <ellipse cx="-2" cy="4" rx="22" ry="13" transform="rotate(-12)" fill="url(#birdBodyGrad)" />
+              <ellipse cx="0" cy="9" rx="14" ry="7" transform="rotate(-10)" fill="#ffd2dc" opacity="0.85" />
+              <!-- 날갯짓 위쪽 날개 -->
+              <g id="birdWing">
+                <path d="M-6,-2 C-24,-28 -4,-34 10,-12 Z" fill="#3da5d9" stroke="#1f5b85" stroke-width="1" />
+                <path d="M-4,-4 C-14,-20 -2,-24 6,-10 Z" fill="#9ee0ff" opacity="0.7" />
+              </g>
+              <!-- 머리 & 부리 -->
+              <circle cx="18" cy="-4" r="10.5" fill="#46b1e1" />
+              <polygon points="27,-6 37,-3 27,0" fill="#ffd152" />
+              <circle cx="21" cy="-6" r="2" fill="#1e1512" />
+              <circle cx="21.6" cy="-6.6" r="0.7" fill="#ffffff" />
+            </g>
+          </g>
+
+          <!-- 7) 폭발 후 빛 속에서 등장하는 세로형 붉은 새해 연하장 (동영상 0:02.0 ~ 0:02.5 재현) -->
+          <g id="cardWrap" opacity="0" transform="translate(480, 270) scale(0.15) rotate(-14)">
+            <!-- 카드 뒤 부드러운 그림자 -->
+            <rect x="-126" y="-186" width="264" height="388" rx="12" fill="#2c0b07" opacity="0.34" />
+
+            <!-- 카드 내부 클립 영역 -->
+            <g clip-path="url(#cardClip)">
+              <!-- 붉은 전통 한지 바탕 -->
+              <rect x="-132" y="-194" width="264" height="388" rx="12" fill="url(#cardRedBg)" />
+              <rect x="-132" y="-194" width="264" height="388" rx="12" fill="url(#cardGlowCenter)" />
+
+              <!-- 전통 은은한 구름·연꽃 문양 배경 -->
+              <g fill="none" stroke="#ffcf78" stroke-width="1.6" opacity="0.14">
+                <circle cx="-88" cy="-120" r="34" />
+                <circle cx="-88" cy="-120" r="22" />
+                <circle cx="94" cy="126" r="40" />
+                <circle cx="94" cy="126" r="26" />
+                <path d="M-112,130 C-94,114 -68,116 -60,132 C-44,124 -28,136 -38,148 L-112,148" />
+                <path d="M52,-142 C70,-156 96,-152 104,-138 C118,-144 128,-132 120,-122 L52,-122" />
+              </g>
+
+              <!-- 2중 금선 테두리 & 전통 네 모서리 장식 -->
+              <rect x="-121" y="-183" width="242" height="366" rx="7" fill="none" stroke="url(#cardGoldGrad)" stroke-width="2.2" opacity="0.88" />
+              <rect x="-115" y="-177" width="230" height="354" rx="4" fill="none" stroke="url(#cardGoldGrad)" stroke-width="1" opacity="0.58" />
+
+              <!-- 모서리 전통 격자 장식 4곳 -->
+              <g fill="none" stroke="#ffe18c" stroke-width="1.6" opacity="0.78">
+                <path d="M-115,-160 L-100,-160 L-100,-177 M-108,-168 L-108,-177" />
+                <path d="M115,-160 L100,-160 L100,-177 M108,-168 L108,-177" />
+                <path d="M-115,160 L-100,160 L-100,177 M-108,168 L-108,177" />
+                <path d="M115,160 L100,160 L100,177 M108,168 L108,177" />
+              </g>
+
+              <!-- 카드 상단 금빛 붓글씨 스타일 타이틀 (동영상 0:02.500 레이아웃) -->
+              <g text-anchor="middle" font-family="'Noto Serif KR', 'Batang', 'AppleMyungjo', serif">
+                <text x="0" y="-128" font-size="25" font-weight="900" fill="#5e090c" opacity="0.65" transform="translate(1.5, 2)">2027 정미년</text>
+                <text x="0" y="-128" font-size="25" font-weight="900" fill="url(#cardGoldGrad)" letter-spacing="-0.4">2027 정미년</text>
+
+                <text x="0" y="-94" font-size="26" font-weight="900" fill="#5e090c" opacity="0.65" transform="translate(1.5, 2)">새해 복 많이 받으세요</text>
+                <text x="0" y="-94" font-size="26" font-weight="900" fill="url(#cardGoldGrad)" letter-spacing="-1.2">새해 복 많이 받으세요</text>
+              </g>
+
+              <!-- 타이틀 아래 덕산테코피아 + 작은 붉은 도장(낙관) -->
+              <g transform="translate(0, -68)">
+                <text x="-10" y="0" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="11.5" font-weight="700" fill="#ffe7a6" letter-spacing="1.6" opacity="0.92">덕산테코피아</text>
+                <rect x="33" y="-11" width="14" height="14" rx="2" fill="#d92b24" stroke="#ffd875" stroke-width="1" />
+                <text x="40" y="-0.5" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="9.5" font-weight="700" fill="#fff2c2">福</text>
+              </g>
+
+              <!-- 카드 내부 전통 금구름 장식 (양 좌우) -->
+              <g fill="none" stroke="#ffd97a" stroke-width="2" stroke-linecap="round" opacity="0.72">
+                <path d="M-104,76 C-92,66 -74,68 -70,78 C-62,76 -58,86 -68,88 L-102,88" />
+                <path d="M-94,94 L-72,94" />
+                <path d="M104,96 C92,86 74,88 70,98 C62,96 58,106 68,108 L102,108" />
+                <path d="M94,114 L72,114" />
+              </g>
+
+              <!-- 카드 중앙: 황금 천사 링 + 색동 한복 입은 귀여운 빨간 양 -->
+              <g id="hanbokSheep" transform="translate(0, 62)">
+                <!-- 머리 위 은은히 빛나는 황금 천사 링 (후광) -->
+                <g id="sheepHalo" transform="translate(0, -102)">
+                  <ellipse cx="0" cy="0" rx="34" ry="8.5" fill="none" stroke="#fff7c4" stroke-width="7" opacity="0.32" />
+                  <ellipse cx="0" cy="0" rx="34" ry="8.5" fill="none" stroke="url(#haloGold)" stroke-width="4.2" />
+                  <ellipse cx="0" cy="-1" rx="32" ry="7" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.82" />
+                </g>
+
+                <!-- 한복 치마 (풍성한 홍색 전통 주름 치마 + 금빛 끝단) -->
+                <g id="hanbokLower">
+                  <path d="M-38,22 Q-56,70 -62,102 Q0,114 62,102 Q56,70 38,22 Z" fill="url(#hanbokSkirt)" stroke="#750d20" stroke-width="1.4" />
+                  <!-- 치마 주름 명암 -->
+                  <g fill="none" stroke="#850e24" stroke-width="1.8" opacity="0.45">
+                    <path d="M-24,26 Q-34,66 -38,105" />
+                    <path d="M-8,26 Q-12,68 -14,108" />
+                    <path d="M8,26 Q12,68 14,108" />
+                    <path d="M24,26 Q34,66 38,105" />
+                  </g>
+                  <!-- 치마 하단 금박 띠 -->
+                  <path d="M-60,94 Q0,106 60,94" fill="none" stroke="#ffe180" stroke-width="2.6" opacity="0.85" />
+                  <path d="M-61,100 Q0,112 61,100" fill="none" stroke="#f2b83a" stroke-width="1.4" opacity="0.7" />
+                  <!-- 앙증맞은 꽃신 발끝 2개 -->
+                  <ellipse cx="-20" cy="107" rx="11" ry="5.5" fill="#fff0d4" stroke="#b57428" stroke-width="1.2" />
+                  <ellipse cx="20" cy="107" rx="11" ry="5.5" fill="#fff0d4" stroke="#b57428" stroke-width="1.2" />
+                </g>
+
+                <!-- 한복 저고리 (황금빛 저고리 + 알록달록 색동 소매 + 붉은 고름 + 공수 인사 손) -->
+                <g id="hanbokUpper">
+                  <!-- 왼쪽 색동 소매 -->
+                  <g transform="translate(-38, 12) rotate(18)">
+                    <path d="M-16,-14 L18,-14 L16,22 C8,26 -10,24 -18,16 Z" fill="#f7c948" stroke="#9c6112" stroke-width="1.2" />
+                    <rect x="-15" y="-12" width="31" height="6" fill="#e63946" />
+                    <rect x="-15" y="-6" width="31" height="6" fill="#457b9d" />
+                    <rect x="-16" y="0" width="32" height="6" fill="#52b788" />
+                    <rect x="-16" y="6" width="32" height="6" fill="#ffb703" />
+                    <rect x="-17" y="12" width="32" height="6" fill="#f472b6" />
+                  </g>
+
+                  <!-- 오른쪽 색동 소매 -->
+                  <g transform="translate(38, 12) rotate(-18)">
+                    <path d="M-18,-14 L16,-14 L18,16 C10,24 -8,26 -16,22 Z" fill="#f7c948" stroke="#9c6112" stroke-width="1.2" />
+                    <rect x="-16" y="-12" width="31" height="6" fill="#e63946" />
+                    <rect x="-16" y="-6" width="31" height="6" fill="#457b9d" />
+                    <rect x="-16" y="0" width="32" height="6" fill="#52b788" />
+                    <rect x="-16" y="6" width="32" height="6" fill="#ffb703" />
+                    <rect x="-15" y="12" width="32" height="6" fill="#f472b6" />
+                  </g>
+
+                  <!-- 노란빛 저고리 몸판 -->
+                  <path d="M-32,-8 Q0,-16 32,-8 L38,26 Q0,34 -38,26 Z" fill="url(#hanbokTop)" stroke="#a86d14" stroke-width="1.3" />
+                  <!-- 흰 동정 (V자 깃) -->
+                  <path d="M-16,-10 L0,10 L16,-10" fill="none" stroke="#fffdf7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M-16,-10 L0,10 L16,-10" fill="none" stroke="#e3c9a6" stroke-width="1" stroke-linejoin="round" />
+
+                  <!-- 붉은 옷고름 리본 -->
+                  <path d="M-2,10 C-14,16 -12,26 0,20 C12,26 14,16 2,10 Z" fill="#d62839" stroke="#850e1c" stroke-width="1" />
+                  <path d="M-2,16 L-10,48 L-2,44 L2,16 Z" fill="#d62839" stroke="#850e1c" stroke-width="0.9" />
+                  <path d="M3,16 L12,44 L5,47 L0,16 Z" fill="#b81d2d" stroke="#850e1c" stroke-width="0.9" />
+
+                  <!-- 가지런히 모은 귀여운 두 손 (공수 인사) -->
+                  <ellipse cx="-10" cy="24" rx="11" ry="8.5" fill="#ffe6d5" stroke="#d9a58c" stroke-width="1.3" />
+                  <ellipse cx="10" cy="24" rx="11" ry="8.5" fill="#ffe6d5" stroke="#d9a58c" stroke-width="1.3" />
+                </g>
+
+                <!-- 귀여운 빨간 양 머리 (고개 살짝 갸웃 & 눈 깜빡임) -->
+                <g id="sheepHead" transform="translate(0, -44)">
+                  <!-- 양쪽 축 처진 귀여운 빨간/크림 귀 -->
+                  <g id="sheepEarL" transform="translate(-40, 2)">
+                    <ellipse cx="-10" cy="4" rx="16" ry="9.5" transform="rotate(-24 -10 4)" fill="url(#sheepWoolMain)" stroke="#8c1018" stroke-width="1.3" />
+                    <ellipse cx="-10" cy="5" rx="9" ry="4.8" transform="rotate(-24 -10 5)" fill="#ffc9cc" />
+                  </g>
+                  <g id="sheepEarR" transform="translate(40, 2)">
+                    <ellipse cx="10" cy="4" rx="16" ry="9.5" transform="rotate(24 10 4)" fill="url(#sheepWoolMain)" stroke="#8c1018" stroke-width="1.3" />
+                    <ellipse cx="10" cy="5" rx="9" ry="4.8" transform="rotate(24 10 5)" fill="#ffc9cc" />
+                  </g>
+
+                  <!-- 몽글몽글 붉은 양털 후드 -->
+                  <circle cx="-34" cy="-14" r="20" fill="url(#sheepWoolMain)" />
+                  <circle cx="34" cy="-14" r="20" fill="url(#sheepWoolMain)" />
+                  <circle cx="-36" cy="8" r="17" fill="url(#sheepWoolMain)" />
+                  <circle cx="36" cy="8" r="17" fill="url(#sheepWoolMain)" />
+
+                  <!-- 동글동글 살구빛 치비 얼굴 -->
+                  <ellipse cx="0" cy="6" rx="36" ry="30" fill="url(#sheepFaceGrad)" stroke="#dca78e" stroke-width="1.4" />
+
+                  <!-- 머리 위 붉은 곱슬 구름 앞머리 -->
+                  <g>
+                    <circle cx="-24" cy="-26" r="16" fill="url(#sheepWoolBright)" />
+                    <circle cx="24" cy="-26" r="16" fill="url(#sheepWoolBright)" />
+                    <circle cx="-11" cy="-35" r="18" fill="url(#sheepWoolBright)" />
+                    <circle cx="11" cy="-35" r="18" fill="url(#sheepWoolBright)" />
+                    <circle cx="0" cy="-38" r="17" fill="url(#sheepWoolBright)" />
+                    <circle cx="0" cy="-22" r="13" fill="url(#sheepWoolBright)" />
+                    <path d="M-16,-36 C-11,-43 -3,-41 -6,-34 M6,-36 C12,-42 19,-37 15,-31"
+                          fill="none" stroke="#ffb8ad" stroke-width="2" stroke-linecap="round" opacity="0.82" />
+                  </g>
+
+                  <!-- 양 볼 홍조 -->
+                  <ellipse cx="-22" cy="14" rx="10" ry="6.2" fill="url(#cheekBlush)" />
+                  <ellipse cx="22" cy="14" rx="10" ry="6.2" fill="url(#cheekBlush)" />
+
+                  <!-- 초롱초롱 귀여운 눈 (평소 뜬 눈 / 방긋 눈웃음 전환) -->
+                  <g id="sheepEyesOpen">
+                    <ellipse cx="-14" cy="4" rx="6.4" ry="7.4" fill="#291714" />
+                    <circle cx="-16.2" cy="1.2" r="2.6" fill="#ffffff" />
+                    <circle cx="-12" cy="6.2" r="1.1" fill="#ffffff" opacity="0.9" />
+
+                    <ellipse cx="14" cy="4" rx="6.4" ry="7.4" fill="#291714" />
+                    <circle cx="11.8" cy="1.2" r="2.6" fill="#ffffff" />
+                    <circle cx="16" cy="6.2" r="1.1" fill="#ffffff" opacity="0.9" />
+                  </g>
+                  <g id="sheepEyesBlink" opacity="0" fill="none" stroke="#291714" stroke-width="3.2" stroke-linecap="round">
+                    <path d="M-20,6 Q-14,-2 -8,6" />
+                    <path d="M8,6 Q14,-2 20,6" />
+                  </g>
+
+                  <!-- 작은 분홍 코 & 사랑스러운 미소 -->
+                  <ellipse cx="0" cy="12" rx="3.8" ry="2.6" fill="#e56f78" />
+                  <path d="M-8,18 Q-4,23 0,18 Q4,23 8,18" fill="none" stroke="#5e2a23" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                </g>
+              </g>
+
+              <!-- 카드 표면 대각선 금빛 광택 스윕 (JS 제어) -->
+              <rect id="cardSheen" x="-260" y="-230" width="90" height="460" transform="rotate(18)" fill="url(#cardSheenGrad)" opacity="0" />
+            </g>
+
+            <!-- 카드 외곽 금빛 림 테두리 -->
+            <rect x="-132" y="-194" width="264" height="388" rx="12" fill="none" stroke="url(#cardGoldGrad)" stroke-width="3" />
+          </g>
         </svg>
 
-        <!-- 고해상도 캔버스 (깃털 보케 가루, 오색 색종이, 황금 유성 불꽃놀이, 복주머니 별빛) -->
+        <!-- 고해상도 캔버스 (깃털 보케, 눈부신 폭발 광선, 휘날리는 비단 리본, 오색 꽃가루·꽃잎, 국화 불꽃놀이, 금빛 별빛) -->
         <canvas id="fxCanvas" class="fx-canvas"></canvas>
 
-        <!-- 팝 순간 따뜻한 황금 섬광 -->
+        <!-- 폭발 순간 백금 섬광 -->
         <div id="impactFlash" class="impact-flash"></div>
       </div>
 
@@ -760,39 +887,38 @@
       const cloudMid = document.getElementById('cloudMid');
       const roofTiles = document.getElementById('roofTiles');
 
-      const burstBeams = document.getElementById('burstBeams');
-      const burstRayPolys = document.getElementById('burstRayPolys');
-
-      const pouchBackTransform = document.getElementById('pouchBackTransform');
-      const pouchFrontTransform = document.getElementById('pouchFrontTransform');
+      const pouchGroup = document.getElementById('pouchGroup');
       const tasselLeft = document.getElementById('tasselLeft');
       const tasselRight = document.getElementById('tasselRight');
-      const pouchBackRuffle = document.getElementById('pouchBackRuffle');
-      const pouchFrontRuffle = document.getElementById('pouchFrontRuffle');
-      const pouchInnerGlowHole = document.getElementById('pouchInnerGlowHole');
-
-      const sheepGroup = document.getElementById('sheepGroup');
-      const sheepHead = document.getElementById('sheepHead');
-      const sheepEarL = document.getElementById('sheepEarL');
-      const sheepEarR = document.getElementById('sheepEarR');
-      const sheepArmL = document.getElementById('sheepArmL');
-      const sheepArmR = document.getElementById('sheepArmR');
-      const sheepLegL = document.getElementById('sheepLegL');
-      const sheepLegR = document.getElementById('sheepLegR');
 
       const featherGroup = document.getElementById('featherGroup');
       const featherBarbs = document.getElementById('featherBarbs');
+
+      const cardDecoGroup = document.getElementById('cardDecoGroup');
+      const cardBlossomL = document.getElementById('cardBlossomL');
+      const cardBird = document.getElementById('cardBird');
+      const birdWing = document.getElementById('birdWing');
+
+      const cardWrap = document.getElementById('cardWrap');
+      const cardSheen = document.getElementById('cardSheen');
+      const sheepHalo = document.getElementById('sheepHalo');
+      const sheepHead = document.getElementById('sheepHead');
+      const sheepEarL = document.getElementById('sheepEarL');
+      const sheepEarR = document.getElementById('sheepEarR');
+      const sheepEyesOpen = document.getElementById('sheepEyesOpen');
+      const sheepEyesBlink = document.getElementById('sheepEyesBlink');
+
       const flash = document.getElementById('impactFlash');
       const canvas = document.getElementById('fxCanvas');
       const ctx = canvas.getContext('2d');
 
       const SVG_NS = 'http://www.w3.org/2000/svg';
 
-      // 동영상(video_1.mov) 실제 타이밍에 맞춘 연속 타임라인 (단위: ms)
-      const T_FEATHER_TOUCH = 1350; // 0 ~ 1350ms: 황금 깃털이 곡선으로 날아와 복주머니에 닿음
-      const T_POP = 1420;           // 1420ms: 복주머니 금빛 광선 & 오색 색종이 분수 폭발
-      const T_SHEEP_START = 1480;   // 1480ms: 귀여운 빨간 양이 복주머니 속에서 펄쩍 뛰어오름
-      const T_SHEEP_PEAK = 2180;    // 2180ms: 공중에 완전히 떠올라 만세 포즈로 안착 -> 이후 상시 율동
+      // 동영상(video_1.mov) 전개 + 황금 깃털 도입부 타임라인 (단위: ms)
+      const T_FEATHER_TOUCH = 1350; // 0 ~ 1350ms: 황금 깃털이 곡선을 그리며 복주머니에 닿음
+      const T_BURST = 1380;         // 1380ms: 눈부신 황금 폭발 + 비단 리본 + 오색 꽃가루
+      const T_CARD_START = 1640;    // 1640ms: 세로형 붉은 연하장(한복 빨간 양) 등장 시작
+      const T_CARD_SETTLE = 2380;   // 2380ms: 정면 안착 완료 -> 이후 불꽃놀이·꽃잎·파랑새 상시 축제
 
       let stageW = 960;
       let stageH = 540;
@@ -800,19 +926,22 @@
       let lastNow = 0;
 
       let animStart = null;
-      let popTriggered = false;
-      let sheepTriggered = false;
+      let burstDone = false;
+      let fw1Done = false;
+      let fw2Done = false;
+      let fw3Done = false;
+      let ambientReady = false;
       let hasAutoPlayed = false;
       let lastFeatherSpark = 0;
-      let lastCometWave = 0;
-      let lastPouchSpark = 0;
+      let lastFireworkTime = 0;
 
       let dustMotes = [];
       let featherSparks = [];
+      let starburst = null;
+      let silkRibbons = [];
       let confettiList = [];
-      let comets = [];
-      let pouchTwinkles = [];
-      let ambientConfetti = [];
+      let fireworks = [];
+      let ambientPetals = [];
 
       function clamp01(v) { return Math.max(0, Math.min(1, v)); }
       function lerp(a, b, p) { return a + (b - a) * clamp01(p); }
@@ -820,13 +949,12 @@
       function easeOutCubic(p) { p = clamp01(p); return 1 - Math.pow(1 - p, 3); }
       function easeInOutSine(p) { p = clamp01(p); return -(Math.cos(Math.PI * p) - 1) / 2; }
 
-      // 3차 베지어 곡선 (황금 깃털의 유려한 비행 궤적)
       function cubicBezier(p0, p1, p2, p3, u) {
         const inv = 1 - u;
         return inv * inv * inv * p0 + 3 * inv * inv * u * p1 + 3 * inv * u * u * p2 + u * u * u * p3;
       }
 
-      // 1) 한옥 기와골 21줄 원근 생성
+      // 1) 한옥 기와골 21줄 대칭 원근 생성
       function buildRoofTiles() {
         if (roofTiles.childNodes.length > 0) return;
         const count = 21;
@@ -865,24 +993,7 @@
         }
       }
 
-      // 2) 팝 순간 사방으로 뻗어 나오는 황금빛 광선 16줄 생성
-      function buildBurstRays() {
-        if (burstRayPolys.childNodes.length > 0) return;
-        const count = 16;
-        for (let i = 0; i < count; i++) {
-          const deg = (i / count) * 360;
-          const len = i % 2 === 0 ? 310 : 230;
-          const halfW = i % 2 === 0 ? 15 : 9;
-          const poly = document.createElementNS(SVG_NS, 'polygon');
-          poly.setAttribute('points', '0,0 ' + (-halfW) + ',' + (-len) + ' ' + halfW + ',' + (-len));
-          poly.setAttribute('fill', '#fff4ba');
-          poly.setAttribute('opacity', i % 2 === 0 ? '0.42' : '0.24');
-          poly.setAttribute('transform', 'rotate(' + deg + ')');
-          burstRayPolys.appendChild(poly);
-        }
-      }
-
-      // 3) 고해상도 황금 깃털 결 108가닥 생성
+      // 2) 고해상도 황금 깃털 결 108가닥 생성
       function buildFeatherBarbs() {
         if (featherBarbs.childNodes.length > 0) return;
 
@@ -958,7 +1069,7 @@
         }
       }
 
-      // 4) HiDPI 캔버스 리사이즈
+      // 3) HiDPI 캔버스 리사이즈 (최대 3배 고화질)
       function resizeCanvas() {
         const rect = stage.getBoundingClientRect();
         if (rect.width === 0 || rect.height === 0) return false;
@@ -973,7 +1084,7 @@
 
       function initDust() {
         dustMotes = [];
-        for (let i = 0; i < 28; i++) {
+        for (let i = 0; i < 30; i++) {
           dustMotes.push({
             x: Math.random() * stageW,
             y: Math.random() * stageH,
@@ -986,133 +1097,133 @@
         }
       }
 
-      // 5) 황금 깃털이 지나간 자리에 남는 따뜻한 보케 빛알갱이
+      // 4) 황금 깃털 보케 빛알갱이
       function spawnFeatherBokeh(svgX, svgY, burst) {
         if (featherSparks.length > 90) return;
         const sx = stageW * (svgX / 960);
         const sy = stageH * (svgY / 540);
+        const scale = stageW / 540;
         const count = burst ? 6 : 2;
         for (let i = 0; i < count; i++) {
           const ang = Math.random() * Math.PI * 2;
-          const spd = (burst ? (0.8 + Math.random() * 2.5) : (0.2 + Math.random() * 0.7)) * (stageW / 540);
+          const spd = (burst ? (0.8 + Math.random() * 2.4) : (0.2 + Math.random() * 0.7)) * scale;
           featherSparks.push({
-            x: sx + (Math.random() - 0.5) * 26 * (stageW / 540),
-            y: sy + (Math.random() - 0.5) * 22 * (stageW / 540),
-            vx: Math.cos(ang) * spd + 0.3,
-            vy: Math.sin(ang) * spd - 0.25,
-            r: (2.2 + Math.random() * 3.8) * (stageW / 540),
+            x: sx + (Math.random() - 0.5) * 24 * scale,
+            y: sy + (Math.random() - 0.5) * 20 * scale,
+            vx: Math.cos(ang) * spd + 0.25,
+            vy: Math.sin(ang) * spd - 0.22,
+            r: (2.2 + Math.random() * 3.6) * scale,
             alpha: 0.92,
             decay: burst ? 0.018 : 0.014,
             color: i % 2 === 0 ? '#fffbe2' : '#ffe082',
-            isStar: Math.random() > 0.65
+            isStar: Math.random() > 0.6
           });
         }
       }
 
-      // 6) 동영상 속 오색 색종이 분수 폭발 (0:00.25 ~ 0:01.50 재현)
-      function spawnConfettiFountain() {
-        const cx = stageW * (460 / 960);
-        const cy = stageH * (300 / 540);
-        const colors = [
-          '#ff4d6d', '#ffbe0b', '#3a86ff', '#38b000',
-          '#9b5de5', '#ff6b35', '#f72585', '#ffd166', '#4cc9f0'
+      // 5) 동영상 0:01.5~0:02.0 눈부신 황금 폭발 + 4색 휘날리는 비단 리본 + 오색 꽃가루
+      function triggerMainExplosion() {
+        const cx = stageW * 0.485;
+        const cy = stageH * 0.52;
+        const scale = stageW / 540;
+
+        // 방사형 백금 폭발 광선 (44줄)
+        const rays = [];
+        for (let i = 0; i < 44; i++) {
+          const ang = (i / 44) * Math.PI * 2 + (Math.random() - 0.5) * 0.08;
+          rays.push({
+            angle: ang,
+            maxLen: (100 + Math.random() * 140) * scale,
+            width: (1.5 + Math.random() * 3.2) * scale,
+            bright: i % 2 === 0
+          });
+        }
+        starburst = { x: cx, y: cy, age: 0, maxAge: 52, rays: rays };
+
+        // 휘날리는 비단 리본 4줄 (동영상 0:01.5~0:02.3의 초록·빨강·금색·자홍 리본)
+        silkRibbons = [
+          { x: cx, y: cy, angle: Math.PI * 0.96, len: 0, maxLen: 215 * scale, width: 9.5 * scale, amp: 15 * scale, freq: 0.042, phase: 0.2, color: '#2d936c', edge: '#8ce0ba', alpha: 1 },
+          { x: cx, y: cy, angle: -0.06, len: 0, maxLen: 235 * scale, width: 10 * scale, amp: 16 * scale, freq: 0.038, phase: 1.4, color: '#d62839', edge: '#ff8a95', alpha: 1 },
+          { x: cx, y: cy, angle: Math.PI * 1.12, len: 0, maxLen: 185 * scale, width: 7.5 * scale, amp: 13 * scale, freq: 0.048, phase: 2.3, color: '#f6bd3a', edge: '#fff2b0', alpha: 1 },
+          { x: cx, y: cy, angle: 0.14, len: 0, maxLen: 195 * scale, width: 8 * scale, amp: 14 * scale, freq: 0.045, phase: 0.9, color: '#e63973', edge: '#ff9ec2', alpha: 1 }
         ];
 
-        for (let i = 0; i < 95; i++) {
-          const angle = -Math.PI * 0.5 + (Math.random() - 0.5) * Math.PI * 1.15;
-          const speed = (3.4 + Math.random() * 8.6) * (stageW / 540);
+        // 오색 꽃가루 + 분홍 꽃잎 + 금빛 스파크 120개
+        const colors = [
+          '#ff4d6d', '#ffd166', '#3a86ff', '#38b000',
+          '#f72585', '#ff9f1c', '#fff3b0', '#ff9ebb', '#4cc9f0'
+        ];
+        for (let i = 0; i < 120; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = (2.2 + Math.random() * 9.4) * scale;
+          const pick = Math.random();
+          const kind = pick < 0.42 ? 'confetti' : (pick < 0.72 ? 'petal' : 'spark');
           confettiList.push({
-            x: cx + (Math.random() - 0.5) * stageW * 0.1,
-            y: cy + (Math.random() - 0.5) * stageH * 0.04,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed - 2.2 * (stageW / 540),
-            w: (5.2 + Math.random() * 5.2) * (stageW / 540),
-            h: (3.2 + Math.random() * 3.4) * (stageW / 540),
-            color: colors[Math.floor(Math.random() * colors.length)],
+            x: cx + (Math.random() - 0.5) * 18 * scale,
+            y: cy + (Math.random() - 0.5) * 18 * scale,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 1.6 * scale,
+            w: (kind === 'spark' ? 2.4 : (4.8 + Math.random() * 4.8)) * scale,
+            h: (kind === 'spark' ? 2.4 : (3.0 + Math.random() * 3.4)) * scale,
+            color: kind === 'spark' ? (i % 2 === 0 ? '#fffbe0' : '#ffcf56') : colors[Math.floor(Math.random() * colors.length)],
             alpha: 1,
-            decay: 0.005 + Math.random() * 0.004,
-            gravity: 0.12 + Math.random() * 0.06,
-            drag: 0.982,
+            decay: kind === 'spark' ? (0.012 + Math.random() * 0.008) : (0.0055 + Math.random() * 0.0045),
+            gravity: (kind === 'spark' ? 0.08 : 0.11) + Math.random() * 0.05,
+            drag: 0.976,
             rot: Math.random() * Math.PI * 2,
             rotSpd: (Math.random() - 0.5) * 0.24,
             flip: Math.random() * Math.PI * 2,
-            flipSpd: 0.12 + Math.random() * 0.16
+            flipSpd: 0.12 + Math.random() * 0.15,
+            kind: kind
           });
         }
       }
 
-      // 7) 동영상 속 좌우로 휘어지며 뻗어 나가는 황금 유성 불꽃놀이 (0:00.75 ~ 0:01.50 재현)
-      function spawnCometWave() {
-        const cx = stageW * (460 / 960);
-        const cy = stageH * (305 / 540);
-        const scale = stageW / 540;
-
-        const presets = [
-          { vx: -6.8, vy: -5.8, g: 0.11 },
-          { vx: -4.6, vy: -7.4, g: 0.10 },
-          { vx: -7.6, vy: -3.2, g: 0.09 },
-          { vx:  6.8, vy: -5.8, g: 0.11 },
-          { vx:  4.6, vy: -7.4, g: 0.10 },
-          { vx:  7.6, vy: -3.2, g: 0.09 }
-        ];
-
-        for (const pr of presets) {
-          comets.push({
-            x: cx + (Math.random() - 0.5) * 16 * scale,
-            y: cy + (Math.random() - 0.5) * 12 * scale,
-            vx: (pr.vx + (Math.random() - 0.5) * 0.8) * scale,
-            vy: (pr.vy + (Math.random() - 0.5) * 0.8) * scale,
-            g: pr.g * scale,
-            trail: [],
-            alpha: 1,
-            decay: 0.015 + Math.random() * 0.005,
-            width: (2.2 + Math.random() * 1.4) * scale
+      // 6) 동영상 0:02.500 금빛 국화 불꽃놀이 생성
+      function spawnChrysanthemumFirework(normX, normY, sizeMult) {
+        const cx = stageW * normX;
+        const cy = stageH * normY;
+        const scale = (stageW / 540) * (sizeMult || 1);
+        const strands = [];
+        const count = 26;
+        for (let i = 0; i < count; i++) {
+          const ang = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.12;
+          strands.push({
+            angle: ang,
+            len: (34 + Math.random() * 24) * scale,
+            w: (1.2 + Math.random() * 1.1) * scale,
+            gold: i % 3 !== 0
           });
         }
-      }
-
-      // 8) 복주머니 표면 & 양 주변에서 반짝이는 황금 별빛 (0:00.50 ~ 0:01.50 재현)
-      function spawnPouchTwinkle() {
-        if (pouchTwinkles.length > 36) return;
-        const scale = stageW / 540;
-        const isOnPouch = Math.random() < 0.65;
-        const cx = isOnPouch
-          ? stageW * (460 / 960) + (Math.random() - 0.5) * stageW * 0.28
-          : stageW * (460 / 960) + (Math.random() - 0.5) * stageW * 0.65;
-        const cy = isOnPouch
-          ? stageH * (425 / 540) + (Math.random() - 0.5) * stageH * 0.22
-          : stageH * (240 / 540) + (Math.random() - 0.5) * stageH * 0.36;
-
-        pouchTwinkles.push({
+        fireworks.push({
           x: cx,
           y: cy,
-          r: (3.0 + Math.random() * 5.0) * scale,
-          life: 0,
-          maxLife: 28 + Math.random() * 26,
-          color: Math.random() > 0.35 ? '#fff8cc' : '#ffd863'
+          age: 0,
+          maxAge: 76,
+          strands: strands
         });
       }
 
-      // 9) 양 등장 후 지속적으로 흩날리는 오색 색종이
-      function initAmbientConfetti() {
-        ambientConfetti = [];
-        const colors = ['#ff4d6d', '#ffbe0b', '#3a86ff', '#38b000', '#9b5de5', '#ff6b35', '#ffd166', '#4cc9f0'];
+      // 7) 카드 등장 후 지속적으로 흩날리는 분홍 꽃잎 & 황금 빛알갱이
+      function initAmbientPetals() {
+        ambientPetals = [];
+        const colors = ['#ff9ebb', '#ffd166', '#ff7096', '#fff2b2', '#ffb3c6', '#ffe07d'];
         const scale = stageW / 540;
-        for (let i = 0; i < 32; i++) {
-          ambientConfetti.push({
+        for (let i = 0; i < 34; i++) {
+          const isGoldDot = i % 3 === 0;
+          ambientPetals.push({
             x: Math.random() * stageW,
-            y: -Math.random() * stageH,
-            w: (4.6 + Math.random() * 4.4) * scale,
-            h: (2.8 + Math.random() * 2.8) * scale,
-            vx: (Math.random() - 0.5) * 0.7 * scale,
-            vy: (0.65 + Math.random() * 0.95) * scale,
+            y: Math.random() * stageH,
+            w: (isGoldDot ? (2.2 + Math.random() * 2.2) : (4.8 + Math.random() * 4.4)) * scale,
+            h: (isGoldDot ? (2.2 + Math.random() * 2.2) : (3.0 + Math.random() * 2.8)) * scale,
+            vx: (Math.random() - 0.5) * 0.65 * scale,
+            vy: (isGoldDot ? (-0.25 - Math.random() * 0.35) : (0.55 + Math.random() * 0.85)) * scale,
             swayPhase: Math.random() * Math.PI * 2,
             rot: Math.random() * Math.PI * 2,
             rotSpd: (Math.random() - 0.5) * 0.08,
-            flip: Math.random() * Math.PI * 2,
-            flipSpd: 0.08 + Math.random() * 0.1,
             color: colors[i % colors.length],
-            alpha: 0.72 + Math.random() * 0.25
+            alpha: 0.62 + Math.random() * 0.34,
+            isGoldDot: isGoldDot
           });
         }
       }
@@ -1120,7 +1231,7 @@
       function drawFourPointStar(r) {
         ctx.beginPath();
         for (let i = 0; i < 8; i++) {
-          const rad = i % 2 === 0 ? r : r * 0.26;
+          const rad = i % 2 === 0 ? r : r * 0.28;
           const a = (i / 8) * Math.PI * 2;
           const px = Math.cos(a) * rad;
           const py = Math.sin(a) * rad;
@@ -1131,7 +1242,16 @@
         ctx.fill();
       }
 
-      // 10) 장면 프레임 업데이트
+      function drawPetalShape(w, h) {
+        ctx.beginPath();
+        ctx.moveTo(-w * 0.5, 0);
+        ctx.quadraticCurveTo(0, -h * 0.85, w * 0.5, 0);
+        ctx.quadraticCurveTo(0, h * 0.85, -w * 0.5, 0);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // 8) SVG 타임라인 갱신
       function updateScene(now) {
         const bgSec = now * 0.001;
 
@@ -1143,13 +1263,12 @@
         if (animStart === null) animStart = now;
         const elapsed = Math.max(0, now - animStart);
 
-        // --- A. 황금 깃털 비행 (오른쪽 -> 우아한 곡선 -> 복주머니 옆 터치 -> 금빛 가루로 소멸) ---
+        // --- A. 황금 깃털 곡선 비행 -> 복주머니 터치 후 금빛 가루로 소멸 ---
         if (elapsed < T_FEATHER_TOUCH) {
           const u = easeInOutSine(elapsed / T_FEATHER_TOUCH);
-          const fx = cubicBezier(880, 790, 620, 495, u);
-          const fy = cubicBezier(238, 338, 345, 270, u);
-          // 진입 시 대각선 위(-45도) -> 곡선 하단(-20도) -> 복주머니 스치며(+26도)
-          const frot = lerp(-46, 26, easeInOutSine(u)) - Math.sin(u * Math.PI) * 16;
+          const fx = cubicBezier(880, 785, 620, 495, u);
+          const fy = cubicBezier(238, 338, 344, 272, u);
+          const frot = lerp(-46, 24, u) - Math.sin(u * Math.PI) * 16;
           const fop = u > 0.88 ? 1 - (u - 0.88) / 0.12 : 1;
 
           featherGroup.setAttribute(
@@ -1166,160 +1285,147 @@
           featherGroup.setAttribute('opacity', '0');
         }
 
-        // --- B. 복주머니 움직임 (중앙 부유 -> 터치 반동 -> 하단 안착 후 부드러운 호흡) ---
-        let pX = 456;
-        let pY = 294;
-        let pSx = 1;
-        let pSy = 1;
-        let pDeg = 0;
-        let openP = 0;
-        let tasselSway = Math.sin(elapsed * 0.0046) * 4;
-
-        if (elapsed < 1160) {
-          pY = 294 + Math.sin(elapsed * 0.004) * -5;
-        } else if (elapsed < T_POP) {
-          // 깃털 터치 순간 귀여운 수축 준비
-          const u = easeInOutSine((elapsed - 1160) / (T_POP - 1160));
-          pY = lerp(294, 304, u);
-          pSx = lerp(1, 1.08, u);
-          pSy = lerp(1, 0.92, u);
-          pDeg = Math.sin(u * Math.PI * 2) * 3.5;
-          tasselSway = Math.sin(u * Math.PI * 2) * 11;
-        } else if (elapsed < T_SHEEP_PEAK) {
-          // 팝! 하며 세로로 통통 튀었다가 하단 중앙(460, 434)으로 안착 (양이 위로 완전히 뛰어오를 공간 확보)
-          const u = clamp01((elapsed - T_POP) / (T_SHEEP_PEAK - T_POP));
-          const moveP = easeOutCubic(u);
-          pX = lerp(456, 460, moveP);
-          pY = lerp(304, 434, moveP) - Math.sin(u * Math.PI) * 18;
-          const elastic = Math.sin(u * Math.PI * 2.5) * Math.exp(-3.4 * u);
-          pSx = lerp(1.08, 0.92, moveP) - elastic * 0.12;
-          pSy = lerp(0.92, 0.92, moveP) + elastic * 0.14;
-          openP = easeOutQuad(clamp01(u / 0.45));
-          tasselSway = Math.sin(u * Math.PI * 3) * 14 * (1 - u) + Math.sin(elapsed * 0.004) * 3.5;
+        // --- B. 복주머니: 부유 -> 터치 직전 압축 -> 폭발과 함께 소멸 ---
+        if (elapsed < 1180) {
+          const pY = 294 + Math.sin(elapsed * 0.004) * -5;
+          const sway = Math.sin(elapsed * 0.0046) * 4;
+          pouchGroup.setAttribute('transform', 'translate(460, ' + pY.toFixed(1) + ')');
+          pouchGroup.setAttribute('opacity', '1');
+          tasselLeft.setAttribute('transform', 'rotate(' + sway.toFixed(2) + ' -64 -92)');
+          tasselRight.setAttribute('transform', 'rotate(' + (-sway).toFixed(2) + ' 64 -92)');
+        } else if (elapsed < T_BURST) {
+          const u = easeInOutSine((elapsed - 1180) / (T_BURST - 1180));
+          const sx = lerp(1, 1.12, u);
+          const sy = lerp(1, 0.88, u);
+          const deg = Math.sin(u * Math.PI * 2) * 4;
+          pouchGroup.setAttribute('transform', 'translate(460, 298) rotate(' + deg.toFixed(2) + ') scale(' + sx.toFixed(3) + ', ' + sy.toFixed(3) + ')');
+          pouchGroup.setAttribute('opacity', '1');
+          tasselLeft.setAttribute('transform', 'rotate(' + (-12 * u).toFixed(2) + ' -64 -92)');
+          tasselRight.setAttribute('transform', 'rotate(' + (12 * u).toFixed(2) + ' 64 -92)');
+        } else if (elapsed < T_BURST + 160) {
+          const u = easeOutQuad((elapsed - T_BURST) / 160);
+          const sc = lerp(1.12, 1.56, u);
+          pouchGroup.setAttribute('transform', 'translate(460, 294) scale(' + sc.toFixed(3) + ')');
+          pouchGroup.setAttribute('opacity', (1 - u).toFixed(3));
         } else {
-          // 안착 후 부드럽게 둥실둥실
-          const idleSec = (elapsed - T_SHEEP_PEAK) * 0.001;
-          pX = 460;
-          pY = 434 + Math.sin(idleSec * 2.2) * 3.5;
-          pSx = 0.92 + Math.sin(idleSec * 2.2) * 0.012;
-          pSy = 0.92 - Math.sin(idleSec * 2.2) * 0.012;
-          openP = 1;
-          tasselSway = Math.sin(idleSec * 2.6) * 4.5;
+          pouchGroup.setAttribute('opacity', '0');
         }
 
-        const pouchTf = 'translate(' + pX.toFixed(1) + ', ' + pY.toFixed(1) + ') rotate(' + pDeg.toFixed(2) + ') scale(' + pSx.toFixed(3) + ', ' + pSy.toFixed(3) + ')';
-        pouchBackTransform.setAttribute('transform', pouchTf);
-        pouchFrontTransform.setAttribute('transform', pouchTf);
-
-        // 복주머니 입구 벌어짐 & 금빛 속공간
-        pouchInnerGlowHole.setAttribute('ry', lerp(2, 18, openP).toFixed(1));
-        pouchInnerGlowHole.setAttribute('rx', lerp(58, 72, openP).toFixed(1));
-        pouchInnerGlowHole.setAttribute('opacity', clamp01(openP * 1.1).toFixed(3));
-        pouchBackRuffle.setAttribute('transform', 'translate(0, ' + lerp(0, -8, openP).toFixed(1) + ') scale(' + lerp(1, 1.08, openP).toFixed(3) + ', 1)');
-        pouchFrontRuffle.setAttribute('transform', 'translate(0, ' + lerp(0, 5, openP).toFixed(1) + ') scale(' + lerp(1, 1.06, openP).toFixed(3) + ', ' + lerp(1, 0.88, openP).toFixed(3) + ')');
-
-        const openBias = openP * 8;
-        tasselLeft.setAttribute('transform', 'rotate(' + (tasselSway - openBias).toFixed(2) + ' -64 -92)');
-        tasselRight.setAttribute('transform', 'rotate(' + (-tasselSway + openBias).toFixed(2) + ' 64 -92)');
-
-        // --- C. 팝 & 폭죽 트리거 ---
-        if (elapsed >= T_POP && !popTriggered) {
-          popTriggered = true;
+        // --- C. 폭발 & 국화 불꽃놀이 트리거 ---
+        if (elapsed >= T_BURST && !burstDone) {
+          burstDone = true;
+          stage.classList.add('shake');
           flash.classList.add('active');
-          spawnConfettiFountain();
-          spawnCometWave();
-          lastCometWave = now;
-          for (let i = 0; i < 12; i++) spawnPouchTwinkle();
+          triggerMainExplosion();
         }
 
-        if (elapsed >= T_SHEEP_PEAK && !sheepTriggered) {
-          sheepTriggered = true;
-          initAmbientConfetti();
+        if (elapsed >= 2050 && !fw1Done) {
+          fw1Done = true;
+          spawnChrysanthemumFirework(0.17, 0.27, 1.15);
+        }
+        if (elapsed >= 2320 && !fw2Done) {
+          fw2Done = true;
+          spawnChrysanthemumFirework(0.87, 0.46, 0.92);
+        }
+        if (elapsed >= 2620 && !fw3Done) {
+          fw3Done = true;
+          spawnChrysanthemumFirework(0.76, 0.82, 1.05);
+          lastFireworkTime = now;
+        }
+        if (elapsed >= T_CARD_SETTLE && !ambientReady) {
+          ambientReady = true;
+          initAmbientPetals();
         }
 
-        // 팝 이후 황금 방사형 광선 부드러운 발광 & 회전
-        if (elapsed >= T_POP) {
-          const bElapsed = elapsed - T_POP;
-          const beamFadeIn = clamp01(bElapsed / 220);
-          const beamSteady = bElapsed < 700
-            ? lerp(1, 0.58, (bElapsed - 220) / 480)
-            : 0.52 + Math.sin(bElapsed * 0.0022) * 0.08;
-          const beamOp = bElapsed < 220 ? beamFadeIn : beamSteady;
-          const beamScale = bElapsed < 320 ? lerp(0.45, 1.08, easeOutCubic(bElapsed / 320)) : 1.0 + Math.sin(bElapsed * 0.002) * 0.04;
-          burstBeams.setAttribute('opacity', clamp01(beamOp).toFixed(3));
-          burstBeams.setAttribute('transform', 'translate(460, 340) scale(' + beamScale.toFixed(3) + ')');
-          burstRayPolys.setAttribute('transform', 'rotate(' + ((bElapsed * 0.015) % 360).toFixed(2) + ')');
+        // 안착 이후 약 2.4초마다 좌/우 하늘에 은은한 국화 불꽃놀이 지속
+        if (fw3Done && now - lastFireworkTime > 2400) {
+          lastFireworkTime = now;
+          const spots = [
+            [0.16, 0.28, 1.08],
+            [0.85, 0.30, 0.96],
+            [0.78, 0.78, 1.0],
+            [0.21, 0.66, 0.9]
+          ];
+          const pick = spots[Math.floor(Math.random() * spots.length)];
+          spawnChrysanthemumFirework(pick[0], pick[1], pick[2]);
+        }
 
-          // 복주머니·양 주변 금빛 별빛 반짝임 지속 생성
-          if (now - lastPouchSpark > 120) {
-            lastPouchSpark = now;
-            spawnPouchTwinkle();
-          }
-          // 3.4초마다 축복 황금 유성 불꽃놀이 재발사
-          if (elapsed > T_SHEEP_PEAK + 800 && now - lastCometWave > 3400) {
-            lastCometWave = now;
-            spawnCometWave();
-          }
+        // --- D. 세로형 붉은 연하장(한복 빨간 양) 등장 및 상시 생동감 모션 ---
+        if (elapsed < T_CARD_START) {
+          cardWrap.setAttribute('opacity', '0');
+          cardDecoGroup.setAttribute('opacity', '0');
+          cardWrap.setAttribute('transform', 'translate(480, 270) scale(0.15) rotate(-14)');
         } else {
-          burstBeams.setAttribute('opacity', '0');
-        }
+          const cElapsed = elapsed - T_CARD_START;
+          const settleDur = T_CARD_SETTLE - T_CARD_START; // 740ms
 
-        // --- D. 귀여운 빨간 양이 복주머니 속에서 펄쩍 뛰어올라 만세 율동! ---
-        if (elapsed < T_SHEEP_START) {
-          sheepGroup.setAttribute('opacity', '0');
-          sheepGroup.setAttribute('transform', 'translate(460, 385) scale(0.32)');
-        } else {
-          const sElapsed = elapsed - T_SHEEP_START;
-          const jumpDur = T_SHEEP_PEAK - T_SHEEP_START; // 700ms
+          let cScale = 1;
+          let cRot = 0;
+          let cY = 270;
+          let cOp = 1;
+          let decoOp = 1;
 
-          let sY = 202;
-          let sScale = 1;
-          let sTilt = 0;
-          let sOp = 1;
-          let armWave = 0;
-          let legKick = 0;
-          let earWiggle = 0;
-          let headTilt = 0;
-
-          if (sElapsed < jumpDur) {
-            const p = clamp01(sElapsed / jumpDur);
-            // 복주머니 입구(385)에서 펄쩍! 솟아올라 공중(202)에 탄성 안착
-            const spring = 1 - Math.exp(-5.4 * p) * Math.cos(p * Math.PI * 2.1);
-            sY = 385 + (202 - 385) * spring - Math.sin(p * Math.PI) * 28;
-            sScale = 0.35 + 0.65 * spring;
-            sOp = clamp01(p / 0.16);
-            // 뛰어오르면서 팔이 아래(45도)에서 만세(132도)로 활짝 펴짐
-            armWave = lerp(-85, 0, easeOutCubic(p));
-            earWiggle = Math.sin(p * Math.PI * 2) * 10;
-            legKick = Math.sin(p * Math.PI * 2) * 12;
+          if (cElapsed < settleDur) {
+            const p = clamp01(cElapsed / settleDur);
+            const spring = 1 - Math.exp(-5.4 * p) * Math.cos(p * Math.PI * 2.0);
+            cScale = 0.16 + 0.84 * spring;
+            cRot = lerp(-14, 0, easeOutCubic(p));
+            cY = 270 + Math.sin(p * Math.PI) * -14;
+            cOp = clamp01(p / 0.18);
+            decoOp = clamp01((p - 0.35) / 0.65);
           } else {
-            // 동영상 0:00.75 ~ 0:01.50: 공중에서 기분 좋게 통통 튀며 만세 흔들기!
-            const live = (sElapsed - jumpDur) * 0.001;
-            sY = 202 + Math.sin(live * 3.4) * 9;
-            sScale = 1 + Math.sin(live * 3.4) * 0.018;
-            sTilt = Math.sin(live * 2.2) * 3.2;
-            armWave = Math.sin(live * 6.4) * 13;
-            legKick = Math.sin(live * 5.6) * 9;
-            earWiggle = Math.sin(live * 5.0) * 8;
-            headTilt = Math.sin(live * 2.4) * 3.5;
+            const live = (cElapsed - settleDur) * 0.001;
+            cScale = 1 + Math.sin(live * 1.9) * 0.008;
+            cRot = Math.sin(live * 1.2) * 0.75;
+            cY = 270 + Math.sin(live * 1.9) * 3.8;
+            cOp = 1;
+            decoOp = 1;
           }
 
-          sheepGroup.setAttribute('opacity', sOp.toFixed(3));
-          sheepGroup.setAttribute(
+          cardWrap.setAttribute('opacity', cOp.toFixed(3));
+          cardWrap.setAttribute(
             'transform',
-            'translate(460, ' + sY.toFixed(1) + ') rotate(' + sTilt.toFixed(2) + ') scale(' + sScale.toFixed(3) + ')'
+            'translate(480, ' + cY.toFixed(1) + ') rotate(' + cRot.toFixed(2) + ') scale(' + cScale.toFixed(3) + ')'
           );
-          sheepHead.setAttribute('transform', 'translate(0, -34) rotate(' + headTilt.toFixed(2) + ')');
-          sheepEarL.setAttribute('transform', 'translate(-46, -12) rotate(' + (-earWiggle).toFixed(2) + ')');
-          sheepEarR.setAttribute('transform', 'translate(46, -12) rotate(' + earWiggle.toFixed(2) + ')');
-          sheepArmL.setAttribute('transform', 'translate(-44, 14) rotate(' + (128 + armWave).toFixed(2) + ')');
-          sheepArmR.setAttribute('transform', 'translate(44, 14) rotate(' + (-128 - armWave).toFixed(2) + ')');
-          sheepLegL.setAttribute('transform', 'translate(-20, 74) rotate(' + legKick.toFixed(2) + ')');
-          sheepLegR.setAttribute('transform', 'translate(20, 74) rotate(' + (-legKick).toFixed(2) + ')');
+
+          // 카드 주변 분홍 매화 & 파랑새 모션
+          const dSec = cElapsed * 0.001;
+          cardDecoGroup.setAttribute('opacity', decoOp.toFixed(3));
+          cardBlossomL.setAttribute(
+            'transform',
+            'translate(' + (308 + Math.sin(dSec * 1.3) * 5).toFixed(1) + ', ' + (124 + Math.cos(dSec * 1.6) * 5).toFixed(1) + ') rotate(' + (Math.sin(dSec * 1.1) * 10).toFixed(1) + ')'
+          );
+          cardBird.setAttribute(
+            'transform',
+            'translate(' + (178 + Math.sin(dSec * 1.4) * 10).toFixed(1) + ', ' + (408 + Math.sin(dSec * 2.8) * 7).toFixed(1) + ') rotate(' + (Math.cos(dSec * 2.8) * 4).toFixed(1) + ')'
+          );
+          birdWing.setAttribute('transform', 'scale(1, ' + (0.45 + 0.55 * Math.sin(dSec * 12)).toFixed(2) + ')');
+
+          // 카드 표면 금빛 광택 주기적 스윕 (4.2초마다)
+          const sheenCycle = (cElapsed % 4200);
+          if (cElapsed > 650 && sheenCycle < 950) {
+            const sp = sheenCycle / 950;
+            cardSheen.setAttribute('x', lerp(-280, 260, sp).toFixed(1));
+            cardSheen.setAttribute('opacity', (Math.sin(sp * Math.PI) * 0.85).toFixed(2));
+          } else {
+            cardSheen.setAttribute('opacity', '0');
+          }
+
+          // 한복 빨간 양 미세 모션 (황금 천사 링 부유, 고개 갸웃, 귀 살랑, 방긋 눈웃음)
+          sheepHalo.setAttribute('transform', 'translate(0, ' + (-102 + Math.sin(dSec * 3.0) * 2.8).toFixed(1) + ')');
+          sheepHead.setAttribute('transform', 'translate(0, -44) rotate(' + (Math.sin(dSec * 2.1) * 3.2).toFixed(2) + ')');
+          const earWig = Math.sin(dSec * 4.4) * 5.5;
+          sheepEarL.setAttribute('transform', 'translate(-40, 2) rotate(' + (-earWig).toFixed(1) + ')');
+          sheepEarR.setAttribute('transform', 'translate(40, 2) rotate(' + earWig.toFixed(1) + ')');
+
+          const blinkMod = cElapsed % 3400;
+          const isHappyBlink = cElapsed > 900 && blinkMod > 2250 && blinkMod < 2720;
+          sheepEyesOpen.setAttribute('opacity', isHappyBlink ? '0' : '1');
+          sheepEyesBlink.setAttribute('opacity', isHappyBlink ? '1' : '0');
         }
       }
 
-      // 11) 메인 60fps 고해상도 캔버스 렌더링 루프
+      // 9) 메인 60fps 고해상도 캔버스 렌더링 루프
       function renderLoop(now) {
         if (!lastNow) lastNow = now;
         const dt = Math.min(Math.max((now - lastNow) / 16.67, 0.2), 3);
@@ -1344,7 +1450,7 @@
           ctx.restore();
         }
 
-        // B. 황금 깃털 보케 빛알갱이 궤적
+        // B. 황금 깃털 보케 빛알갱이
         const nextFSparks = [];
         for (const s of featherSparks) {
           s.x += s.vx * dt;
@@ -1368,46 +1474,119 @@
         }
         featherSparks = nextFSparks;
 
-        // C. 황금 유성 불꽃놀이 호 (동영상 속 좌우 곡선 빛줄기)
-        const nextComets = [];
-        for (const c of comets) {
-          c.x += c.vx * dt;
-          c.y += c.vy * dt;
-          c.vy += c.g * dt;
-          c.vx *= Math.pow(0.988, dt);
-          c.trail.push({ x: c.x, y: c.y });
-          if (c.trail.length > 22) c.trail.shift();
-          c.alpha -= c.decay * dt;
+        // C. 눈부신 방사형 백금 폭발 광선 (동영상 0:01.5 ~ 0:02.0)
+        if (starburst) {
+          starburst.age += dt;
+          const p = clamp01(starburst.age / starburst.maxAge);
+          if (p < 1) {
+            const grow = easeOutCubic(clamp01(p / 0.34));
+            const fade = p < 0.28 ? 1 : 1 - easeOutQuad((p - 0.28) / 0.72);
 
-          if (c.alpha > 0.02) {
-            nextComets.push(c);
-            if (c.trail.length > 2) {
-              for (let i = 1; i < c.trail.length; i++) {
-                const frac = i / c.trail.length;
-                ctx.save();
-                ctx.globalAlpha = c.alpha * frac * 0.85;
-                ctx.strokeStyle = frac > 0.7 ? '#ffffff' : '#ffe58f';
-                ctx.lineWidth = c.width * frac;
-                ctx.lineCap = 'round';
-                ctx.beginPath();
-                ctx.moveTo(c.trail[i - 1].x, c.trail[i - 1].y);
-                ctx.lineTo(c.trail[i].x, c.trail[i].y);
-                ctx.stroke();
-                ctx.restore();
-              }
-              // 선두 반짝이는 별
+            // 중심 눈부신 백금 코어 글로우
+            const coreR = stageW * 0.24 * grow;
+            const grd = ctx.createRadialGradient(starburst.x, starburst.y, 0, starburst.x, starburst.y, Math.max(1, coreR));
+            grd.addColorStop(0, 'rgba(255,255,248,' + (0.95 * fade).toFixed(3) + ')');
+            grd.addColorStop(0.45, 'rgba(255,235,150,' + (0.62 * fade).toFixed(3) + ')');
+            grd.addColorStop(1, 'rgba(255,190,70,0)');
+            ctx.fillStyle = grd;
+            ctx.beginPath();
+            ctx.arc(starburst.x, starburst.y, coreR, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 44줄 뾰족한 황금·백금 광선
+            for (const r of starburst.rays) {
+              const curLen = r.maxLen * grow;
               ctx.save();
-              ctx.globalAlpha = c.alpha;
+              ctx.globalAlpha = fade * (r.bright ? 0.92 : 0.65);
+              ctx.strokeStyle = r.bright ? '#fffef0' : '#ffd966';
+              ctx.lineWidth = r.width * (1 - p * 0.45);
+              ctx.lineCap = 'round';
+              ctx.beginPath();
+              ctx.moveTo(starburst.x, starburst.y);
+              ctx.lineTo(
+                starburst.x + Math.cos(r.angle) * curLen,
+                starburst.y + Math.sin(r.angle) * curLen
+              );
+              ctx.stroke();
+              ctx.restore();
+            }
+          } else {
+            starburst = null;
+          }
+        }
+
+        // D. 휘날리는 4색 비단 리본 (동영상 0:01.5 ~ 0:02.3)
+        const nextRibbons = [];
+        for (const rb of silkRibbons) {
+          rb.len = Math.min(rb.maxLen, rb.len + 13 * (stageW / 540) * dt);
+          rb.phase += 0.16 * dt;
+          rb.alpha -= 0.011 * dt;
+          if (rb.alpha > 0.02) {
+            nextRibbons.push(rb);
+            ctx.save();
+            ctx.translate(rb.x, rb.y);
+            ctx.rotate(rb.angle);
+            ctx.globalAlpha = clamp01(rb.alpha);
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            const steps = 22;
+            ctx.beginPath();
+            for (let i = 0; i <= steps; i++) {
+              const frac = i / steps;
+              const rx = frac * rb.len;
+              const ry = Math.sin(rx * rb.freq - rb.phase) * rb.amp * frac;
+              if (i === 0) ctx.moveTo(rx, ry);
+              else ctx.lineTo(rx, ry);
+            }
+            ctx.strokeStyle = rb.color;
+            ctx.lineWidth = rb.width;
+            ctx.stroke();
+
+            ctx.strokeStyle = rb.edge;
+            ctx.lineWidth = rb.width * 0.28;
+            ctx.globalAlpha = clamp01(rb.alpha) * 0.65;
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+        silkRibbons = nextRibbons;
+
+        // E. 금빛 국화 불꽃놀이 (동영상 0:02.500)
+        const nextFw = [];
+        for (const fw of fireworks) {
+          fw.age += dt;
+          const p = clamp01(fw.age / fw.maxAge);
+          if (p < 1) {
+            nextFw.push(fw);
+            const grow = easeOutCubic(clamp01(p / 0.55));
+            const fade = p < 0.35 ? clamp01(p / 0.15) : 1 - easeOutQuad((p - 0.35) / 0.65);
+
+            for (const st of fw.strands) {
+              const inner = st.len * Math.max(0, grow - 0.42);
+              const outer = st.len * grow;
+              ctx.save();
+              ctx.globalAlpha = fade * (st.gold ? 0.85 : 0.96);
+              ctx.strokeStyle = st.gold ? '#ffe48f' : '#ffffff';
+              ctx.lineWidth = st.w * (1 - p * 0.3);
+              ctx.lineCap = 'round';
+              ctx.beginPath();
+              ctx.moveTo(fw.x + Math.cos(st.angle) * inner, fw.y + Math.sin(st.angle) * inner);
+              ctx.lineTo(fw.x + Math.cos(st.angle) * outer, fw.y + Math.sin(st.angle) * outer);
+              ctx.stroke();
+
+              // 꽃잎 끝 작은 반짝임 점
               ctx.fillStyle = '#fffef0';
-              ctx.translate(c.x, c.y);
-              drawFourPointStar(c.width * 2.6);
+              ctx.beginPath();
+              ctx.arc(fw.x + Math.cos(st.angle) * outer, fw.y + Math.sin(st.angle) * outer, st.w * 0.9, 0, Math.PI * 2);
+              ctx.fill();
               ctx.restore();
             }
           }
         }
-        comets = nextComets;
+        fireworks = nextFw;
 
-        // D. 폭발 오색 색종이 분수
+        // F. 폭발 오색 꽃가루, 분홍 꽃잎, 금빛 스파크
         const nextConfetti = [];
         for (const p of confettiList) {
           p.x += p.vx * dt;
@@ -1418,105 +1597,99 @@
           p.flip += p.flipSpd * dt;
           p.alpha -= p.decay * dt;
 
-          if (p.alpha > 0.02 && p.y < stageH + 20) {
+          if (p.alpha > 0.02 && p.y < stageH + 24) {
             nextConfetti.push(p);
             ctx.save();
             ctx.globalAlpha = Math.max(0, p.alpha);
             ctx.translate(p.x, p.y);
             ctx.rotate(p.rot);
-            ctx.scale(Math.cos(p.flip), 1);
             ctx.fillStyle = p.color;
-            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            if (p.kind === 'spark') {
+              drawFourPointStar(p.w * 1.45);
+            } else if (p.kind === 'petal') {
+              ctx.scale(Math.cos(p.flip), 1);
+              drawPetalShape(p.w * 1.2, p.h * 1.1);
+            } else {
+              ctx.scale(Math.cos(p.flip), 1);
+              ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            }
             ctx.restore();
           }
         }
         confettiList = nextConfetti;
 
-        // E. 지속 낙하 오색 색종이
-        if (sheepTriggered) {
-          for (const c of ambientConfetti) {
+        // G. 카드 등장 후 지속적으로 흩날리는 분홍 꽃잎 & 금빛 보케
+        if (ambientReady) {
+          for (const c of ambientPetals) {
             c.y += c.vy * dt;
-            c.x += (c.vx + Math.sin(now * 0.002 + c.swayPhase) * 0.45) * dt;
+            c.x += (c.vx + Math.sin(now * 0.002 + c.swayPhase) * 0.4) * dt;
             c.rot += c.rotSpd * dt;
-            c.flip += c.flipSpd * dt;
-            if (c.y > stageH + 14) {
-              c.y = -14;
-              c.x = Math.random() * stageW;
+            if (c.isGoldDot) {
+              if (c.y < -12) { c.y = stageH + 10; c.x = Math.random() * stageW; }
+            } else {
+              if (c.y > stageH + 14) { c.y = -12; c.x = Math.random() * stageW; }
             }
             ctx.save();
-            ctx.globalAlpha = c.alpha;
+            ctx.globalAlpha = c.alpha * (c.isGoldDot ? (0.55 + 0.45 * Math.sin(now * 0.004 + c.swayPhase)) : 1);
             ctx.translate(c.x, c.y);
             ctx.rotate(c.rot);
-            ctx.scale(Math.cos(c.flip), 1);
             ctx.fillStyle = c.color;
-            ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+            if (c.isGoldDot) {
+              drawFourPointStar(c.w * 1.3);
+            } else {
+              drawPetalShape(c.w, c.h);
+            }
             ctx.restore();
           }
         }
 
-        // F. 복주머니 표면 & 양 주변 반짝이는 황금 별빛
-        const nextTwinkles = [];
-        for (const tw of pouchTwinkles) {
-          tw.life += dt;
-          if (tw.life < tw.maxLife) {
-            nextTwinkles.push(tw);
-            const prog = tw.life / tw.maxLife;
-            const alpha = Math.sin(prog * Math.PI);
-            const r = tw.r * (0.4 + 0.6 * alpha);
-            ctx.save();
-            ctx.globalAlpha = alpha * 0.95;
-            ctx.fillStyle = tw.color;
-            ctx.translate(tw.x, tw.y);
-            drawFourPointStar(r);
-            ctx.restore();
-          }
-        }
-        pouchTwinkles = nextTwinkles;
-
-        // G. SVG 장면 갱신
+        // H. SVG 장면 갱신
         updateScene(now);
 
         mainRafId = requestAnimationFrame(renderLoop);
       }
 
-      // 12) 재생 / 다시 보기
+      // 10) 재생 / 다시 보기
       function playAnimation() {
         buildRoofTiles();
-        buildBurstRays();
         buildFeatherBarbs();
         resizeCanvas();
         if (dustMotes.length === 0) initDust();
 
+        stage.classList.remove('shake');
         flash.classList.remove('active');
+
         featherSparks = [];
+        starburst = null;
+        silkRibbons = [];
         confettiList = [];
-        comets = [];
-        pouchTwinkles = [];
-        ambientConfetti = [];
+        fireworks = [];
+        ambientPetals = [];
         lastFeatherSpark = 0;
-        lastCometWave = 0;
-        lastPouchSpark = 0;
+        lastFireworkTime = 0;
 
         featherGroup.setAttribute('transform', 'translate(880, 238) rotate(-46)');
         featherGroup.setAttribute('opacity', '1');
 
-        pouchBackTransform.setAttribute('transform', 'translate(456, 294)');
-        pouchFrontTransform.setAttribute('transform', 'translate(456, 294)');
-        pouchInnerGlowHole.setAttribute('ry', '2');
-        pouchInnerGlowHole.setAttribute('opacity', '0');
-        pouchBackRuffle.setAttribute('transform', '');
-        pouchFrontRuffle.setAttribute('transform', '');
+        pouchGroup.setAttribute('transform', 'translate(460, 294)');
+        pouchGroup.setAttribute('opacity', '1');
         tasselLeft.setAttribute('transform', '');
         tasselRight.setAttribute('transform', '');
 
-        burstBeams.setAttribute('opacity', '0');
-        sheepGroup.setAttribute('opacity', '0');
-        sheepGroup.setAttribute('transform', 'translate(460, 385) scale(0.32)');
+        cardWrap.setAttribute('opacity', '0');
+        cardWrap.setAttribute('transform', 'translate(480, 270) scale(0.15) rotate(-14)');
+        cardSheen.setAttribute('opacity', '0');
+        cardDecoGroup.setAttribute('opacity', '0');
+        sheepEyesOpen.setAttribute('opacity', '1');
+        sheepEyesBlink.setAttribute('opacity', '0');
 
         void stage.offsetWidth;
 
-        popTriggered = false;
-        sheepTriggered = false;
+        burstDone = false;
+        fw1Done = false;
+        fw2Done = false;
+        fw3Done = false;
+        ambientReady = false;
         animStart = null;
         lastNow = 0;
 
